@@ -80,6 +80,8 @@ func death():
 	global_position = checkpoint_mirror.respawn.global_position
 	if not checkpoint_mirror.clockwise:
 		if current_player_form.get_form_name() == male_form_string:
+			if current_player_form.chain_gun:
+				current_player_form.chain_gun.retract_chain()
 			swap_form()
 			checkpoint_mirror.spiral_progress = 1.0
 	else:

@@ -13,7 +13,7 @@ script = ExtResource("1_xpcdj")
 shape = SubResource("RectangleShape2D_n42b0")
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=256433791]
-wait_time = 1.5
+wait_time = 0.25
 one_shot = true
 
 [node name="ChainSpawnMarker" type="Marker2D" parent="." unique_id=174693865]

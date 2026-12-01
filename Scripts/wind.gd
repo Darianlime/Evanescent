@@ -24,4 +24,5 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	floating = false
 	if body.is_in_group("seed_pod"):
-		body.floating_vel = 0
+		body.is_floating = false
+		body.dip_timer.start()
