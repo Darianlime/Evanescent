@@ -60,8 +60,8 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 
 	var is_gliding := false
 
-	#var _mouse_direction = (get_global_mouse_position() - global_position).normalized()
-	var _mouse_direction = Vector2(_input.direction, -_input.direction_v).normalized()
+	var _mouse_direction = (get_global_mouse_position() - global_position).normalized()
+	#var _mouse_direction = Vector2(_input.direction, -_input.direction_v).normalized()
 	var angle = _mouse_direction.angle() + PI / 2
 	var angle_deg = wrapf(rad_to_deg(angle), -180.0, 180.0)
 	if !_player.is_on_floor() && (angle_deg < -134 || angle_deg > 135):
