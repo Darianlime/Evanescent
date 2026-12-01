@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://bojt8by2fdowd" path="res://Scripts/seed_pod.gd" id="1_i88qr"]
 [ext_resource type="Texture2D" uid="uid://c3yjer08nqp1x" path="res://Scenes/Tree-Assets.png" id="1_q2k6x"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyl1w"]
+atlas = ExtResource("1_q2k6x")
+region = Rect2(128, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4f282"]
+atlas = ExtResource("1_q2k6x")
+region = Rect2(144, 48, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_n42b0"]
 atlas = ExtResource("1_q2k6x")
 region = Rect2(128, 48, 16, 16)
@@ -14,8 +22,11 @@ size = Vector2(14, 14)
 size = Vector2(16, 16)
 
 [node name="SeedPod" type="RigidBody2D" unique_id=1715257458 groups=["seed_pod"]]
+texture_filter = 1
 lock_rotation = true
 script = ExtResource("1_i88qr")
+normal_texture = SubResource("AtlasTexture_hyl1w")
+damaged_texture = SubResource("AtlasTexture_4f282")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=626090728]
 texture_filter = 1
@@ -29,4 +40,13 @@ shape = SubResource("RectangleShape2D_n42b0")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=44810565]
 shape = SubResource("RectangleShape2D_3qx1c")
 
+[node name="Timer" type="Timer" parent="." unique_id=805128523]
+wait_time = 0.5
+one_shot = true
+
+[node name="DipTimer" type="Timer" parent="." unique_id=305550927]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

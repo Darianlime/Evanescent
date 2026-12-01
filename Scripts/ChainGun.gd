@@ -191,7 +191,7 @@ func retract_chain():
 	is_retracting = false
 	is_chain_retracted_out = false
 
-func shoot_chain(_player: PlayerController):
+func shoot_chain(_player: PlayerController, _input: PlayerInput):
 	if is_retracting or is_shooting or is_chain_retracted_out:
 		return
 
@@ -206,7 +206,8 @@ func shoot_chain(_player: PlayerController):
 	actual_target_distance = target_distance
 
 	chain_start = player.chain_spawn.global_position
-	chain_direction = (get_global_mouse_position() - chain_start).normalized()
+	chain_direction = Vector2(_input.direction, -_input.direction_v).normalized()
+	#chain_direction = (get_global_mouse_position() - chain_start).normalized()
 	chain_end = chain_start + chain_direction * target_distance
 	var angle = chain_direction.angle() + PI / 2
 

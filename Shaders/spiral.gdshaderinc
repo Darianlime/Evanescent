@@ -17,7 +17,7 @@ vec4 gray_scale_color(vec3 target_color, vec4 texColor) {
     return vec4(result, texColor.a);
 }
 
-vec4 spiral_color(vec4 texColor, vec2 screen_uv, vec3 color_a, vec3 color_b) {
+vec4 spiral_color(vec4 texColor, vec2 screen_uv, vec3 color_a, vec3 color_b, bool darkness_on) {
     vec2 p = screen_uv - spiral_center;
     float a = atan(p.x, -p.y);
     float t = fract(a / TAU + 0.5);
@@ -26,6 +26,12 @@ vec4 spiral_color(vec4 texColor, vec2 screen_uv, vec3 color_a, vec3 color_b) {
     float edge = spiral_progress * (1.0 + s);
     float m = 1.0 - smoothstep(edge - s, edge, t);
 	if (is_spiral_switching_colors) {
+		if (darkness_on) {
+			float dist = length(p);
+			float alpha = mix(0.2, 1, smoothstep(0.2, 0.55, dist));
+			//float reveal = smoothstep(1.0 - spiral_progress - 0.01, 1.0 - spiral_progress + 0.01, SCREEN_UV.x);
+			return vec4(0.0, 0.0, 0.0, alpha * (1.0-m));
+		}
 		return mix(gray_scale_color(color_b, texColor), gray_scale_color(color_a, texColor), m);
 	}
     return mix(gray_scale_color(color_a, texColor), gray_scale_color(color_b, texColor), m);

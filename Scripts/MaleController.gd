@@ -87,14 +87,14 @@ func physics_update_after_move_and_slide(_player: PlayerController, _input: Play
 		chain_gun.chain_reel_timer = chain_gun.get_node("ChainReelTimer")
 		chain_gun.chain_line = chain_gun.get_node("Line2D")
 		chain_gun.initialize(_player, _player.pin_joint)
-		chain_gun.shoot_chain(_player)
+		chain_gun.shoot_chain(_player, _input)
 
 	if !chain_gun:
 		return
 
 	#retract
 	if _input.jump_pressed:
-		if chain_gun.is_grappling:         
+		if chain_gun.is_grappling and not abs(wall_side(_player)):         
 			launch_from_rope(_player, _input)
 		chain_gun.retract_chain()
 	elif _input.shoot_released:

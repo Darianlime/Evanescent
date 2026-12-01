@@ -5,6 +5,8 @@ static var objects: Array[Mirror] = []
 @export var camera_offset : Vector2 = Vector2(0.0, 0.0)
 @export var camera_distance_lock := 50.0
 @export var clockwise := false
+@export var darkness_start := false
+@export var darkness_end := false
 
 @onready var player: PlayerController = %Player
 @onready var mirror_collision: CollisionShape2D = $Area2D/CollisionShape2D
@@ -31,6 +33,14 @@ var spiral_progress := 0.0:
 			return
 		spiral_progress = value
 		RenderingServer.global_shader_parameter_set("spiral_progress", spiral_progress)
+
+var fade_to_darkness := 0.0:
+	set(value):
+		value = clampf(value, 0.0, 1.0)
+		if value == fade_to_darkness:
+			return
+		fade_to_darkness = value
+		RenderingServer.global_shader_parameter_set("fade_to_darkness", fade_to_darkness)
 
 func is_in_range(p: Node2D) -> bool:
 	return lock_zone.overlaps_body(p)
@@ -63,6 +73,12 @@ func _process(_delta: float) -> void:
 	update_camera_lock(true)      
 	update_spiral_center()    
 	var t := clampf(calc_progress(), 0.0, 1.0)
+	if darkness_start:
+		RenderingServer.global_shader_parameter_set("is_spiral_clockwise_darkness", false)
+		fade_to_darkness = lerpf(0.0, 1.0, t)
+	if darkness_end:
+		RenderingServer.global_shader_parameter_set("is_spiral_clockwise_darkness", true)
+		fade_to_darkness = lerpf(1.0, 0.0, t)
 	spiral_progress = lerpf(progress_start, progress_end, t)
 
 

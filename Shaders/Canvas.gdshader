@@ -6,12 +6,13 @@ uniform vec3 blue_color : source_color = vec3(0.0,0.57,1.0);
 uniform vec3 blue_color_background : source_color = vec3(0.0,0.35,0.63);
 uniform vec3 blue_color_sky : source_color = vec3(0.0,0.64,1.0);
 uniform vec2 screen_uv_offset = vec2(0.5);
-uniform bool start_with_pink = true;
+uniform bool start_with_pink = false;
+uniform bool darkness_on = false;
 void fragment() {
 	if (start_with_pink) {
-		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, pink_color_2, blue_color);
+		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, pink_color_2, blue_color, darkness_on);
 	} else {
-		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, blue_color, pink_color_2);
+		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, blue_color, pink_color_2, darkness_on);
 	}
 }
 
