@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://di3ntmqn3nasm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j72mt"]
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n42b0"]
 radius = 1.0
 height = 16.0
@@ -11,7 +9,6 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=126231900]
-material = SubResource("ShaderMaterial_j72mt")
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

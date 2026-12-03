@@ -66,13 +66,9 @@ func initialize(player_ref: CharacterBody2D, pin_joint_ref: PinJoint2D):
 	player = player_ref
 	player_pin_joint = pin_joint_ref
 
-func on_chain_hit(body: Node, is_wood: bool) -> void:
-	print(is_wood)
+func on_chain_hit(body: Node) -> void:
 	if is_chain_tip_hit:
 		return
-	if not is_wood:
-		retract_chain()
-
 	is_chain_tip_hit = true
 
 	var spawn = player.chain_spawn.global_position
@@ -210,10 +206,8 @@ func shoot_chain(_player: PlayerController, _input: PlayerInput):
 	actual_target_distance = target_distance
 
 	chain_start = player.chain_spawn.global_position
-	if _input.is_input_controller():
-		chain_direction = Vector2(_input.direction, -_input.direction_v).normalized()
-	else:
-		chain_direction = (get_global_mouse_position() - chain_start).normalized()
+	#chain_direction = Vector2(_input.direction, -_input.direction_v).normalized()
+	chain_direction = (get_global_mouse_position() - chain_start).normalized()
 	chain_end = chain_start + chain_direction * target_distance
 	var angle = chain_direction.angle() + PI / 2
 
