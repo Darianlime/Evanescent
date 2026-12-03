@@ -10,24 +10,32 @@ class_name FemaleController extends Character
 @export var dash_distance_up := 300.0   # px
 @export var dash_time := 0.3 	     
 @export var dash_cooldown := 0.75
-@export var dash_up_cooldown := 0.5
+@export var dash_up_cooldown := 1.25
 @export var cancel_lockout := 0.06
 var cooldown_left := 0.0
+var is_dashing_on_cooldown = false
 var is_dashing = false
 var is_dashing_up = false
 var dash_direction : Vector2 = Vector2.ZERO
 var umbrella_mat : ShaderMaterial = material as ShaderMaterial
 var pod_hit := false
+var is_button_held := false
+var controller_angle_zones = [-110,110,80,-80]
+var mouse_angle_zones = [-134,135,45,-46]
+
+# func init(_player: PlayerController) -> void:
 
 func _on_dash_timer_timeout():
 	is_dashing = false
 	is_dashing_up = false
+	is_dashing_on_cooldown = true
 	cooldown_left = dash_cooldown
 
 func dashing(direction : Vector2, _player : PlayerController, _input: PlayerInput, _delta: float):
 	cooldown_left = maxf(cooldown_left - _delta, 0.0)
 
-	if (_input.dash_pressed or _input.shoot_pressed) and not is_dashing and cooldown_left <= 0.0:
+	if (_input.dash_pressed or _input.shoot_pressed) and not is_dashing and not is_dashing_up and cooldown_left <= 0.0:
+		is_dashing_on_cooldown = false
 		dash_direction = direction
 		if direction == Vector2.UP:
 			_player.velocity.y = -dash_distance_up
@@ -52,6 +60,17 @@ func dashing(direction : Vector2, _player : PlayerController, _input: PlayerInpu
 			_player.velocity.y = 0.0
 			return
 
+func umbrella_up(_player: PlayerController, _input: PlayerInput, _delta: float):
+	umbrella_sprite.rotation = deg_to_rad(0)
+	_player.is_floating = true
+	dashing(Vector2.UP, _player, _input, _delta)
+	if is_dashing_up and cooldown_left <= 0.0:
+		is_dashing_up = false
+	if not _player.is_on_floor() and not is_dashing_up:
+		cooldown_left = 0.0
+		is_dashing = false	
+
+
 func physics_update(_player: PlayerController, _input: PlayerInput, _delta: float) -> void:
 	if _input.direction:
 		_player.velocity.x = move_toward(_player.velocity.x, _player.walk_speed * _input.direction, _player.walk_speed * acceleration)
@@ -59,40 +78,45 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 		_player.velocity.x = move_toward(_player.velocity.x, 0, _player.walk_speed * deceleration)
 
 	var is_gliding := false
-
-	#var _mouse_direction = (get_global_mouse_position() - global_position).normalized()
-	var _mouse_direction = Vector2(_input.direction, -_input.direction_v).normalized()
+	var angle_zones = mouse_angle_zones
+	var _mouse_direction = (get_global_mouse_position() - global_position).normalized()
+	if _input.is_input_controller():
+		_mouse_direction = Vector2(_input.direction, -_input.direction_v).normalized()
+		angle_zones = controller_angle_zones
 	var angle = _mouse_direction.angle() + PI / 2
 	var angle_deg = wrapf(rad_to_deg(angle), -180.0, 180.0)
-	if !_player.is_on_floor() && (angle_deg < -134 || angle_deg > 135):
+
+	if _input.reel_pressed:
+		is_button_held = true
+	
+	if _input.reel_released:
+		is_button_held = false
+
+	if (is_button_held || _mouse_direction.length_squared() < 0.01) and _input.is_input_controller():
+		umbrella_up(_player, _input, _delta)
+		is_gliding = true
+	elif !_player.is_on_floor() && (angle_deg < angle_zones[0] || angle_deg > angle_zones[1]):
 		umbrella_sprite.rotation = deg_to_rad(180)
 		_player.is_floating = false
 		if pod_hit:
 			_player.velocity.y = -pogo_distance
-			umbrella_collision.set_deferred("disabled", true)
-			cooldown_left = 0.35
-		if cooldown_left <= 0:
-			umbrella_collision.set_deferred("disabled", false)
-	elif angle_deg > 45:
+	elif angle_deg > angle_zones[2]:
 		umbrella_sprite.rotation = deg_to_rad(90)
 		umbrella_sprite.flip_h = false
 		_player.is_floating = false
 		dashing(Vector2.RIGHT, _player, _input, _delta)
-	elif angle_deg < -46:
+	elif angle_deg < angle_zones[3]:
 		umbrella_sprite.rotation = deg_to_rad(-90)
 		umbrella_sprite.flip_h = true
 		_player.is_floating = false
 		dashing(Vector2.LEFT, _player, _input, _delta)
 	else:
-		umbrella_sprite.rotation = deg_to_rad(0)
+		umbrella_up(_player, _input, _delta)
 		is_gliding = true
-		_player.is_floating = true
-		dashing(Vector2.UP, _player, _input, _delta)
-		if is_dashing_up and cooldown_left <= 0.0:
-			is_dashing_up = false
-		if not _player.is_on_floor() and not is_dashing_up:
-			cooldown_left = 0.0
-			is_dashing = false	
+
+	if _player.is_on_floor() and not is_dashing_on_cooldown and not is_dashing:
+		is_dashing_up = false
+		cooldown_left = 0.0
 
 	if not _player.is_on_floor() and not is_dashing:
 		_player.velocity += _player.get_gravity() * _delta
