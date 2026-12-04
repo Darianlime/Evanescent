@@ -51,8 +51,6 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("swap_form"):
-		swap_form()
 	current_player_form.process_update(self, delta)
 
 func _physics_process(delta: float) -> void:
@@ -131,6 +129,9 @@ func other_form_postiion_swap():
 		other_form.position = player_mirror_offset
 	else:
 		other_form.position = -player_mirror_offset
+	if current_player_form.get_form_name() == male_form_string:
+		if current_player_form.chain_gun:
+			current_player_form.chain_gun.retract_chain()
 
 func update_forms_mirror_clipping():
 	player_mat = current_player_form.material as ShaderMaterial

@@ -130,6 +130,9 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		RenderingServer.global_shader_parameter_set("is_spiral_clockwise", clockwise)
 		#player_mat.set_shader_parameter("max_y", mirror_clip_max_y)
 		print(spiral_progress)
+		if player.current_player_form.get_form_name() == player.male_form_string:
+			if player.current_player_form.chain_gun:
+				player.current_player_form.chain_gun.retract_chain()
 		# if is_player_coming_left:
 		# 	RenderingServer.global_shader_parameter_set("is_spiral_switching_colors", false)
 		# 	spiral_progress = 0.0
@@ -149,7 +152,10 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		is_player_coming_left = false
 
 	if not crossed:
-		return                          
+		return          
+	if player.current_player_form.get_form_name() == player.male_form_string:
+		if player.current_player_form.chain_gun:
+			player.current_player_form.chain_gun.queue_free()              
 	player.swap_form()
 	player.checkpoint_mirror = self
 		# if is_player_coming_left:
