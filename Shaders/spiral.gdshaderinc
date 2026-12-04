@@ -1,4 +1,5 @@
 uniform float intensity : hint_range(0.0, 1.0) = 1.0;
+uniform float keep_color : hint_range(0.0, 1.0) = 0.6;
 //uniform vec3 target_color : source_color = vec3(0.91, 0.72, 0.79);
 global uniform float spiral_progress;
 global uniform bool is_spiral_clockwise;
@@ -14,6 +15,7 @@ vec4 gray_scale_color(vec3 target_color, vec4 texColor) {
         colorized /= peak;
     }
     vec3 result = mix(vec3(gray), colorized, intensity);
+	result = mix(result, texColor.rgb, keep_color);
     return vec4(result, texColor.a);
 }
 

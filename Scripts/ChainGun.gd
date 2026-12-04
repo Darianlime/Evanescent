@@ -67,7 +67,6 @@ func initialize(player_ref: CharacterBody2D, pin_joint_ref: PinJoint2D):
 	player_pin_joint = pin_joint_ref
 
 func on_chain_hit(body: Node, is_wood: bool) -> void:
-	print(is_wood)
 	if is_chain_tip_hit:
 		return
 	if not is_wood:

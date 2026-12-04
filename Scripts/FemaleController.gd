@@ -120,7 +120,7 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 
 	if not _player.is_on_floor() and not is_dashing:
 		_player.velocity += _player.get_gravity() * _delta
-		if is_gliding and _player.velocity.y > glide_fall_speed:
+		if is_gliding and _player.velocity.y > glide_fall_speed and not is_dashing_up:
 			_player.velocity.y = move_toward(_player.velocity.y, glide_fall_speed, glide_brake * _delta)
 
 	if _player.input.jump_pressed and (_player.is_on_floor() or !_player.coyote_timer.is_stopped()):
@@ -131,10 +131,22 @@ func get_form_name() -> String:
 	return "Female"
 
 func _on_umbrella_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("seed_pod"):
-		pod_hit = true
-		body.set_damaged(pod_hit)
+	# if body.is_in_group("seed_pod"):
+	# 	pod_hit = true
+	# 	body.set_damaged(pod_hit)
+	pass
 
 
 func _on_umbrella_area_2d_body_exited(body: Node2D) -> void:
+	# pod_hit = false
+	pass
+
+
+func _on_umbrella_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("seed_pod"):
+		pod_hit = true
+		area.get_parent().set_damaged(pod_hit)
+
+
+func _on_umbrella_area_2d_area_exited(area: Area2D) -> void:
 	pod_hit = false

@@ -158,3 +158,4 @@ func swap_form():
 	other_form.position = new_pos 
 	global_position -= new_pos
 	#other_form.position = Vector2.ZERO
+

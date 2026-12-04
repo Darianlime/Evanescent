@@ -35,7 +35,7 @@ texture = SubResource("AtlasTexture_n42b0")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=847620946]
 shape = SubResource("RectangleShape2D_n42b0")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1325052013]
+[node name="Area2D" type="Area2D" parent="." unique_id=1325052013 groups=["seed_pod"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=44810565]
 shape = SubResource("RectangleShape2D_3qx1c")

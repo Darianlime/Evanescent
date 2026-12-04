@@ -1,18 +1,21 @@
 shader_type canvas_item;
 #include "res://shaders/spiral.gdshaderinc"
-uniform vec3 pink_color : source_color = vec3(1.0,0.66,0.94);
-uniform vec3 pink_color_2 : source_color = vec3(0.901,0.478,0.62);
+uniform vec3 pink_color : source_color = vec3(1.0,0.7,0.94);
+uniform vec3 pink_color_hazards_and_back : source_color = vec3(0.901,0.478,0.62);
+uniform vec3 pink_color_foreground  : source_color = vec3(1.0,0.7,0.94);
 uniform vec3 blue_color : source_color = vec3(0.0,0.57,1.0);
-uniform vec3 blue_color_background : source_color = vec3(0.0,0.35,0.63);
-uniform vec3 blue_color_sky : source_color = vec3(0.0,0.64,1.0);
+uniform vec3 blue_color_foreground : source_color = vec3(0.38,0.68,1.0);
+uniform vec3 blue_color_background : source_color = vec3(0.0,0.08,0.17);
+uniform vec3 blue_color_trees : source_color = vec3(0.51,0.74,1.0);
+uniform vec3 blue_color_sky : source_color = vec3(0.0,0.22,0.41);
 uniform vec2 screen_uv_offset = vec2(0.5);
 uniform bool start_with_pink = false;
 uniform bool darkness_on = false;
 void fragment() {
 	if (start_with_pink) {
-		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, pink_color_2, blue_color, darkness_on);
+		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, pink_color, blue_color, darkness_on);
 	} else {
-		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, blue_color, pink_color_2, darkness_on);
+		COLOR = spiral_color(texture(TEXTURE, UV), SCREEN_UV, blue_color, pink_color, darkness_on);
 	}
 }
 

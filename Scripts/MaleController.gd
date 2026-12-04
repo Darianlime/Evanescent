@@ -92,6 +92,9 @@ func physics_update_after_move_and_slide(_player: PlayerController, _input: Play
 	if !chain_gun:
 		return
 
+	if chain_gun.is_retracting:
+		return
+
 	#retract
 	if _input.jump_pressed:
 		if chain_gun.is_grappling and not abs(wall_side(_player)):         
@@ -121,7 +124,7 @@ func launch_from_rope(_player: PlayerController, _input: PlayerInput) -> void:
 func apply_grapple_constraint(_player: PlayerController):
 	if !chain_gun:
 		return
-	if !chain_gun.is_grappling:
+	if !chain_gun.is_grappling || !chain_gun.is_retracting:
 		return
 
 	var anchor: Vector2 = chain_gun.grapple_point

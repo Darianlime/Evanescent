@@ -20,10 +20,14 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mwmob"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = true
@@ -32,10 +36,14 @@ shader_parameter/darkness_on = false
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2yvf5"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -44,10 +52,14 @@ shader_parameter/darkness_on = false
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ihge"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -3497,10 +3509,14 @@ sources/2 = SubResource("TileSetAtlasSource_260qw")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_akkqd"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -3509,10 +3525,14 @@ shader_parameter/darkness_on = false
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8v7by"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.51637006, 0.9156774, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -4682,10 +4702,14 @@ shader = ExtResource("9_hxk8l")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1rqgg"]
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.46168792, 0.23301339, 0.30923826, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.29406863, 0.4725, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -4700,7 +4724,8 @@ polygon = PackedVector2Array(2736, 80, 2768, 80, 2768, 64, 2800, 64, 2800, 48, 2
 
 [node name="Player" parent="." unique_id=258159536 groups=["Player"] instance=ExtResource("1_5df8c")]
 unique_name_in_owner = true
-position = Vector2(-2799, 32)
+position = Vector2(-2776, 42)
+is_starting_form_male = false
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=534993834]
 offset = Vector2(0, -80)
