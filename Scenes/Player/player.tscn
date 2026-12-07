@@ -1,10 +1,26 @@
 [gd_scene format=3 uid="uid://cfmqiasllb7tr"]
 
 [ext_resource type="Script" uid="uid://cxbpknm2xgnqx" path="res://Scripts/PlayerController.gd" id="1_xpcdj"]
+[ext_resource type="Script" uid="uid://qcofvcg7db10" path="res://Scripts/PlayerSounds.gd" id="3_htcer"]
+[ext_resource type="AudioStream" uid="uid://che27n5l0ls5n" path="res://Music/Player/YouTube Audio Library - Running On Grass.mp3" id="3_mtuoh"]
 [ext_resource type="Script" uid="uid://dnm6bcu8evfxm" path="res://Scripts/PlayerInput.gd" id="3_xpcdj"]
+[ext_resource type="AudioStream" uid="uid://dms8o0se5h41n" path="res://Music/Player/umbrella_dash.mp3" id="7_jlvik"]
+[ext_resource type="AudioStream" uid="uid://b262l6hpxlhjj" path="res://Music/Player/death.mp3" id="9_gk6dx"]
+[ext_resource type="AudioStream" uid="uid://b333h0y87fpca" path="res://Music/Player/umbrella_dash_up.mp3" id="10_jhyir"]
+[ext_resource type="AudioStream" uid="uid://bnlkv0pvdx465" path="res://Music/Player/hup_male_1.mp3" id="10_oikmp"]
+[ext_resource type="AudioStream" uid="uid://bijj3uqf6scbv" path="res://Music/Player/hup_male_2.mp3" id="11_06tpx"]
+[ext_resource type="AudioStream" uid="uid://cpl0yrt5rq63l" path="res://Music/Player/grapple_hit_wood.mp3" id="11_74mp2"]
+[ext_resource type="AudioStream" uid="uid://dydx5fnjp2s5f" path="res://Music/Player/hup_male_3.mp3" id="12_7g0yx"]
+[ext_resource type="AudioStream" uid="uid://bwadjtnhi46g4" path="res://Music/Player/wind_blowing_1.mp3" id="12_oikmp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
-size = Vector2(12, 14)
+size = Vector2(10, 26)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hyl1w"]
+streams_count = 3
+stream_0/stream = ExtResource("10_oikmp")
+stream_1/stream = ExtResource("11_06tpx")
+stream_2/stream = ExtResource("12_7g0yx")
 
 [node name="Player" type="CharacterBody2D" unique_id=258159536]
 script = ExtResource("1_xpcdj")
@@ -23,3 +39,19 @@ node_a = NodePath("..")
 
 [node name="PlayerInput" type="Node2D" parent="." unique_id=893652538]
 script = ExtResource("3_xpcdj")
+
+[node name="PlayerSounds" type="AudioStreamPlayer2D" parent="." unique_id=1722733736]
+volume_db = 15.0
+script = ExtResource("3_htcer")
+sounds = Dictionary[int, AudioStream]({
+0: ExtResource("3_mtuoh"),
+3: SubResource("AudioStreamRandomizer_hyl1w"),
+7: ExtResource("11_74mp2"),
+9: ExtResource("7_jlvik"),
+10: ExtResource("10_jhyir"),
+11: ExtResource("9_gk6dx")
+})
+metadata/_custom_type_script = "uid://qcofvcg7db10"
+
+[node name="AudioStreamWind" type="AudioStreamPlayer" parent="." unique_id=2080161490]
+stream = ExtResource("12_oikmp")

@@ -1,8 +1,6 @@
 class_name ChainGun
 extends Node2D
 
-enum ChainGunState { IDLE, GRAPPLING, RETRACTING, REELING }
-
 var player: CharacterBody2D
 var player_pin_joint: PinJoint2D
 
@@ -30,7 +28,7 @@ var is_chain_tip_hit = false
 var is_grappling = false
 var is_reeling = false
 @export var shoot_speed = 1000.0
-@export var reel_speed := 500.0
+@export var reel_speed := 400.0
 @export var min_segments := 1       
 @export var chain_segments := 8
 @export_range(0.0, 1.0) var straighten := 0.7
@@ -57,8 +55,10 @@ const chain_tip_init = preload("res://Scenes/Player/chain_tip.tscn")
 const chain_init = preload("res://Scenes/Player/chain.tscn")
 
 var chain_gun : Node2D
-var chain_reel_timer : Timer
 var chain_line: Line2D
+
+var ray_exclude: Array[RID] = []
+var sweep_from := Vector2.ZERO
 
 const CHAIN_GUN_NAME = "ChainGun"
 
@@ -66,11 +66,17 @@ func initialize(player_ref: CharacterBody2D, pin_joint_ref: PinJoint2D):
 	player = player_ref
 	player_pin_joint = pin_joint_ref
 
+func sweep(from: Vector2, to: Vector2) -> Dictionary:
+	var query := PhysicsRayQueryParameters2D.create(from, to)
+	query.exclude = ray_exclude         
+	return get_world_2d().direct_space_state.intersect_ray(query)
+
 func on_chain_hit(body: Node, is_wood: bool) -> void:
 	if is_chain_tip_hit:
 		return
 	if not is_wood:
 		retract_chain()
+		return
 
 	is_chain_tip_hit = true
 
@@ -106,7 +112,7 @@ func on_chain_hit(body: Node, is_wood: bool) -> void:
 	reel_remaining_segments = chains.size()
 
 func reel_chain(delta):
-	if !chain_reel_timer.is_stopped() or !is_grappling:
+	if !is_grappling:
 		return
 	is_reeling = true
 	rope_length = maxf(min_length, rope_length - reel_speed * delta)
@@ -184,10 +190,8 @@ func retract_chain():
 	chains.clear()
 	chain_line.clear_points()
 
-	chain_reel_timer.queue_free()
 	chain_line.queue_free()
 	queue_free()
-	chain_reel_timer = null
 	chain_line = null
 	chain_gun = null
 
@@ -235,9 +239,12 @@ func shoot_chain(_player: PlayerController, _input: PlayerInput):
 
 		chains.append(chain)
 
-	perpendicular = Vector2(-chain_direction.y, chain_direction.x)
+	ray_exclude = [player.get_rid(), chain_tip.get_rid()]
+	for c in chains:
+		ray_exclude.append(c.get_rid())
+	sweep_from = player.global_position
 
-	chain_reel_timer.start()
+	perpendicular = Vector2(-chain_direction.y, chain_direction.x)
 
 	is_shooting = true
 	is_chain_retracted_out = true
@@ -254,6 +261,11 @@ func update_chain(delta):
 		return
 
 	var current_distance = actual_target_distance * shoot_progress
+
+	var wanted_tip = chain_start + chain_direction * current_distance
+	var hit := sweep(sweep_from, wanted_tip)
+	if hit:
+		current_distance = clampf((hit.position - chain_start).dot(chain_direction), 0.0, current_distance)
 
 	var points := PackedVector2Array()
 	var resolution := 40
@@ -287,7 +299,14 @@ func update_chain(delta):
 		chains[i].global_position = position
 
 	var hook_position = chain_start + chain_direction * current_distance
+	if hit:
+		hook_position = hit.position
 	chain_tip.global_position = hook_position
+	sweep_from = hook_position
+
+	if hit:
+		var body: Node = hit.collider
+		on_chain_hit(body, body.is_in_group("wood"))
 
 func activate_chain_physics():
 	is_shooting = false

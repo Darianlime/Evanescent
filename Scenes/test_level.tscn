@@ -18,10 +18,14 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mwmob"]
 shader = ExtResource("3_3ihge")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6000000285
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = true
@@ -4629,10 +4633,14 @@ sources/1 = SubResource("TileSetAtlasSource_y42of")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1rqgg"]
 shader = ExtResource("3_3ihge")
 shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6000000285
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
-shader_parameter/pink_color_2 = Color(0.4234804, 0.21171568, 0.28230393, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.22279446, 0.4149491, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
 shader_parameter/blue_color_sky = Color(0, 0.64, 1, 1)
 shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
@@ -4677,7 +4685,7 @@ size = Vector2(32, 140)
 
 [node name="Player" parent="." unique_id=258159536 groups=["Player"] instance=ExtResource("6_mwmob")]
 unique_name_in_owner = true
-position = Vector2(-3205, 24)
+position = Vector2(-2739, 60)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=534993834]
 offset = Vector2(0, -80)

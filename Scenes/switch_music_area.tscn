@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://duotfv17a0fku"]
+
+[ext_resource type="Script" uid="uid://ct6pugxou6k5p" path="res://Scripts/switch_audios.gd" id="1_uveyx"]
+[ext_resource type="AudioStream" uid="uid://f8i5rp6ecsyy" path="res://Music/main1.mp3" id="2_yi1dh"]
+[ext_resource type="AudioStream" uid="uid://b2l6n5iqpejr5" path="res://Music/cave1.mp3" id="3_50hw2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
+size = Vector2(20, 60)
+
+[node name="SwitchMusicArea" type="Area2D" unique_id=1746693786]
+script = ExtResource("1_uveyx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863707172]
+position = Vector2(3, -12)
+shape = SubResource("RectangleShape2D_n42b0")
+
+[node name="AudioStreamMain" type="AudioStreamPlayer" parent="." unique_id=8228574]
+stream = ExtResource("2_yi1dh")
+
+[node name="AudioStreamCave" type="AudioStreamPlayer" parent="." unique_id=536337647]
+stream = ExtResource("3_50hw2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1096489111]
+wait_time = 2.5
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

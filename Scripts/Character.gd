@@ -1,9 +1,21 @@
 class_name Character extends Node2D
 
-@onready var sprite: Sprite2D = $Sprite2D
+enum State {
+    IDLE,
+    RUNNING,
+    JUMP,
+    FLOATING,
+    GRAPPLE,
+    GRAPPLE_HIT,
+    RETRACT,
+    REELING,
+    DASH,
+    DASH_UP,
+    DEATH
+}
 
-@export_range(0, 1) var acceleration := 0.1
-@export_range(0, 1) var deceleration := 0.1
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var animation_tree: AnimationTree = $AnimationTree
 
 func enter(_player: PlayerController) -> void: pass   
 func exit(_player: PlayerController) -> void: pass

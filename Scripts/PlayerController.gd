@@ -6,6 +6,8 @@ class_name PlayerController extends CharacterBody2D
 @onready var camera: Camera2D = $Camera2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var input: PlayerInput = $PlayerInput
+@onready var player_sounds : PlayerSounds = $PlayerSounds 
+@onready var wind_sound : AudioStreamPlayer = $AudioStreamWind
 
 @export var walk_speed = 120.0
 @export var jump_height := 50.0
@@ -14,6 +16,17 @@ class_name PlayerController extends CharacterBody2D
 @export var is_starting_form_male = true
 @export var player_mirror_offset := Vector2(24.0,0.0)
 @export var start_position := Vector2(-270.0, 15.0)
+
+@export_range(0, 1) var acceleration := 0.1
+@export_range(0, 1) var deceleration := 0.1
+
+@export var wind_min_speed := 50.0                
+@export var wind_max_speed := 300.0                
+@export var wind_pitch_range := Vector2(1.0, 1.6)
+@export_range(0.0, 1.0) var wind_max_volume := 1.5
+
+var wind_active := false
+var wind_gate := 0.0  
 
 var male_form = preload("res://Scenes/Player/male_form.tscn")
 var female_form = preload("res://Scenes/Player/female_form.tscn")
@@ -29,9 +42,13 @@ var mirror_player_mat : ShaderMaterial
 var active_mirror : Mirror
 var checkpoint_mirror : Mirror
 
+var keys_collected : Array[Key] = []
 var key_count : int = 0
 
 var is_floating := false
+var was_on_floor := false
+
+var last_facing_direction: float = 1.0
 
 func _ready() -> void:
 	starting_form = male_form if is_starting_form_male else female_form
@@ -48,29 +65,46 @@ func _ready() -> void:
 
 	current_player_form.init(self)
 	other_form.init(self)
-	pass
+
+	wind_sound.volume_db = -80.0
+	wind_sound.play()
+
+	current_player_form.animation_tree.active = true
+	current_player_form.animation_tree["parameters/playback"].start("idle")
+
 
 func _process(delta: float) -> void:
+	if not keys_collected.is_empty() and is_on_floor():
+		keys_collected.clear()
 	current_player_form.process_update(self, delta)
+	update_animation()
 
 func _physics_process(delta: float) -> void:
+	wind_active = false
+
 	update_active_mirror()
 
 	current_player_form.physics_update(self, input, delta)
 
-	var was_on_floor = is_on_floor();
+	was_on_floor = is_on_floor();
 	move_and_slide()
 	if was_on_floor and !is_on_floor() and velocity.y >= 0:
 		coyote_timer.start();
 
 	current_player_form.physics_update_after_move_and_slide(self, input, delta)
 
-	for i in get_slide_collision_count():
+	update_wind(delta)
+
+	for i in range(get_slide_collision_count()):
 		if get_slide_collision(i).get_collider().is_in_group("hazards"):
+			for key in keys_collected:
+				key.reset_key()
+			keys_collected.clear()
 			death()
 			break
 
 func death():
+	character_state(Character.State.DEATH)
 	await get_tree().physics_frame
 	if checkpoint_mirror == null:       
 		global_position = start_position
@@ -159,3 +193,65 @@ func swap_form():
 	global_position -= new_pos
 	#other_form.position = Vector2.ZERO
 
+func move(): 
+	if input.direction:
+		velocity.x = move_toward(velocity.x, walk_speed * input.direction, walk_speed * acceleration)
+		if is_on_floor():
+			character_state(Character.State.RUNNING)
+	else:
+		velocity.x = move_toward(velocity.x, 0, walk_speed * deceleration)
+
+	if velocity.is_zero_approx():
+		character_state(Character.State.IDLE)
+
+func jump():
+	if input.jump_pressed and (is_on_floor() or !coyote_timer.is_stopped()):
+		velocity.y = get_jump_velocity(jump_height, get_gravity().y)
+		coyote_timer.stop();
+		character_state(Character.State.JUMP)
+
+func update_wind(delta: float) -> void:
+	var open := wind_active and not is_on_floor()
+	wind_gate = move_toward(wind_gate, 1.0 if open else 0.0, delta / (0.05 if open else 0.3))
+	var t := clampf(inverse_lerp(wind_min_speed, wind_max_speed, velocity.length()), 0.0, 1.0)
+	wind_sound.volume_db = linear_to_db(maxf(t * wind_gate * wind_max_volume, 0.0001))
+	wind_sound.pitch_scale = lerpf(wind_pitch_range.x, wind_pitch_range.y, t)
+
+func is_current_form_male():
+	return current_player_form.get_form_name() == male_form_string
+
+func update_animation():
+	current_player_form.animation_tree["parameters/conditions/idle"] = velocity == Vector2.ZERO
+	current_player_form.animation_tree["parameters/conditions/is_moving"] = velocity != Vector2.ZERO
+	other_form.animation_tree["parameters/conditions/idle"] = velocity == Vector2.ZERO
+	other_form.animation_tree["parameters/conditions/is_moving"] = velocity != Vector2.ZERO
+	if input.direction != 0:
+		last_facing_direction = sign(input.direction)
+
+	if input.direction != 0:
+		current_player_form.animation_tree.set("parameters/idle/blend_position", last_facing_direction)
+		current_player_form.animation_tree.set("parameters/running/blend_position", last_facing_direction)
+		other_form.animation_tree.set("parameters/idle/blend_position", last_facing_direction)
+		other_form.animation_tree.set("parameters/running/blend_position", last_facing_direction)
+
+func character_state(current_state: Character.State):
+	match current_state:
+		Character.State.IDLE:
+			player_sounds._stop_sound()
+		Character.State.JUMP:
+			if is_current_form_male():
+				player_sounds._play_sound(PlayerSounds.Sound.JUMP_MALE, false, false, 1, true)
+			else:
+				player_sounds._play_sound(PlayerSounds.Sound.JUMP_FEMALE, false, false, 1, true)
+		Character.State.RUNNING:
+			player_sounds._play_sound(PlayerSounds.Sound.GRASS, true)
+		Character.State.DASH:
+			player_sounds._play_sound(PlayerSounds.Sound.UMBRELLA_DASH, false, false, 2, true)
+		Character.State.DASH_UP:
+			player_sounds._play_sound(PlayerSounds.Sound.UMBRELLA_DASH_UP, false, false, 2, true)
+		Character.State.REELING:
+			player_sounds._play_sound(PlayerSounds.Sound.REELING, false, false, 2, true)
+		Character.State.GRAPPLE_HIT:
+			player_sounds._play_sound(PlayerSounds.Sound.GRAPPLE_HIT, false, false, 2, true)
+		Character.State.DEATH:
+			player_sounds._play_sound(PlayerSounds.Sound.DEATH, false, true, 10)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://q1wevoc08h1n"
+path="res://.godot/imported/YouTube Audio Library - Running On Concrete.mp3-88f1f79331b8981e42f40104b7737890.mp3str"
+
+[deps]
+
+source_file="res://Music/Player/YouTube Audio Library - Running On Concrete.mp3"
+dest_files=["res://.godot/imported/YouTube Audio Library - Running On Concrete.mp3-88f1f79331b8981e42f40104b7737890.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

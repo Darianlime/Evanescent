@@ -1,7 +1,7 @@
 extends Area2D
 
-@onready var audio_stream_main : AudioStreamPlayer2D = $"../Player/AudioStreamPlayerMain"
-@onready var audio_stream_cave : AudioStreamPlayer2D = $"../Player/AudioStreamPlayerCave"
+@onready var audio_stream_main : AudioStreamPlayer = $"AudioStreamMain"
+@onready var audio_stream_cave : AudioStreamPlayer = $"AudioStreamCave"
 @onready var gap_timer : Timer = $"Timer"
 var is_switched := false
 var fade_time := 2.0
@@ -23,7 +23,7 @@ func fade_to_cave() -> void:
 	t.tween_property(audio_stream_main, "volume_db", -80.0, fade_time)
 	t.tween_callback(audio_stream_main.stop)           
 	t.tween_callback(audio_stream_cave.play)
-	t.tween_property(audio_stream_cave, "volume_db", 0.0, fade_time)
+	t.tween_property(audio_stream_cave, "volume_db", -3.0, fade_time)
 
 func _on_body_entered(body: Node2D) -> void:
 	if is_switched or not body is PlayerController:

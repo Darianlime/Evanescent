@@ -2,8 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://cy2w6q6f68foh" path="res://Shaders/player_shader.gdshader" id="1_7r0p3"]
 [ext_resource type="Script" uid="uid://bhuhm2b7osqpg" path="res://Scripts/FemaleController.gd" id="1_ntkqa"]
-[ext_resource type="Texture2D" uid="uid://cvl3huxv8qay2" path="res://Sprites/icon.svg" id="2_ntkqa"]
+[ext_resource type="Texture2D" uid="uid://doitavg20g87p" path="res://Sprites/MFplayer_sheet.png" id="3_cmgny"]
 [ext_resource type="Texture2D" uid="uid://byh7143phipw3" path="res://Sprites/umbrella.png" id="4_7cusq"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://ysl7qtj0x6oy" path="res://Animation/new_animation_node_state_machine.tres" id="5_cmgny"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oq4pc"]
 resource_local_to_scene = true
@@ -12,27 +13,182 @@ shader_parameter/max_x = 1000000.0
 shader_parameter/min_x = -1000000.0
 shader_parameter/max_y = 1000000.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n42b0"]
+atlas = ExtResource("3_cmgny")
+region = Rect2(0, 0, 16, 32)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
 size = Vector2(29, 13)
+
+[sub_resource type="Animation" id="Animation_7cusq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 16, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_vm2ie"]
+resource_name = "idle_left"
+length = 0.4166750124178827
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 16, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_cmgny"]
+resource_name = "idle_right"
+length = 0.4166750124178827
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 16, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_54rtp"]
+resource_name = "run_left"
+length = 0.3333416766010225
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(32, 0, 16, 32), Rect2(48, 0, 16, 32), Rect2(64, 0, 16, 32), Rect2(80, 0, 16, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_oq4pc"]
+resource_name = "run_right"
+length = 0.3333416766010225
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(32, 0, 16, 32), Rect2(48, 0, 16, 32), Rect2(64, 0, 16, 32), Rect2(80, 0, 16, 32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_54rtp"]
+_data = {
+&"RESET": SubResource("Animation_7cusq"),
+&"idle_left": SubResource("Animation_vm2ie"),
+&"idle_right": SubResource("Animation_cmgny"),
+&"run_left": SubResource("Animation_54rtp"),
+&"run_right": SubResource("Animation_oq4pc")
+}
 
 [node name="FemaleForm" type="Node2D" unique_id=13458798]
 material = SubResource("ShaderMaterial_oq4pc")
 script = ExtResource("1_ntkqa")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943293117]
-modulate = Color(0.71909887, 0.00025480418, 0.6796345, 1)
-self_modulate = Color(1, 0.45490196, 1, 1)
 z_index = 1
+texture_filter = 1
 use_parent_material = true
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("2_ntkqa")
+texture = SubResource("AtlasTexture_n42b0")
 
 [node name="UmbrellaSprite" type="Sprite2D" parent="." unique_id=1303333884]
 z_index = 1
 texture_filter = 1
 use_parent_material = true
 position = Vector2(1.4305115e-06, 3.800005)
-rotation = 6.2831855
 scale = Vector2(2.4, 2.4)
 texture = ExtResource("4_7cusq")
 offset = Vector2(0, -7.62)
@@ -49,6 +205,20 @@ shape = SubResource("RectangleShape2D_n42b0")
 process_callback = 0
 wait_time = 0.5
 one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1947992421]
+root_node = NodePath("../AnimationTree")
+libraries/ = SubResource("AnimationLibrary_54rtp")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1692394500]
+root_node = NodePath(".")
+tree_root = ExtResource("5_cmgny")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/idle = false
+parameters/conditions/is_moving = false
+parameters/idle/blend_position = 0.0
+parameters/running/blend_position = 0.0
 
 [connection signal="area_entered" from="UmbrellaSprite/UmbrellaArea2D" to="." method="_on_umbrella_area_2d_area_entered"]
 [connection signal="area_exited" from="UmbrellaSprite/UmbrellaArea2D" to="." method="_on_umbrella_area_2d_area_exited"]

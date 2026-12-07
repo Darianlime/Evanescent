@@ -9,13 +9,35 @@
 [ext_resource type="Texture2D" uid="uid://cj3l8sox3qdw8" path="res://Scenes/Background.png" id="7_ptvuw"]
 [ext_resource type="PackedScene" uid="uid://c6hagxyxvggav" path="res://Scenes/mirror.tscn" id="8_lsw33"]
 [ext_resource type="Shader" uid="uid://cwjdej8exxcks" path="res://Shaders/Darkness.gdshader" id="9_hxk8l"]
-[ext_resource type="Texture2D" uid="uid://b6l41gxvcd08b" path="res://Scenes/SkyBackground.png" id="9_w4iw1"]
 [ext_resource type="Script" uid="uid://d31igrfs3y3wx" path="res://Scripts/texture_sky.gd" id="10_5uhm8"]
+[ext_resource type="Texture2D" uid="uid://du4pt8u3fbkiv" path="res://Sprites/background1.png" id="10_lsw33"]
 [ext_resource type="PackedScene" uid="uid://cxcp1q4573oe8" path="res://Scenes/key.tscn" id="11_j63q7"]
 [ext_resource type="PackedScene" uid="uid://ch6mqmhm4c5r0" path="res://Scenes/falling_rocks_manager.tscn" id="12_bjdmg"]
+[ext_resource type="Script" uid="uid://bo1tp8yxcqfdj" path="res://Scripts/death_layer.gd" id="12_ptvuw"]
 [ext_resource type="PackedScene" uid="uid://chttgsp06smsq" path="res://Scenes/wind.tscn" id="13_6hag3"]
+[ext_resource type="PackedScene" uid="uid://cpt4326116xjs" path="res://Scenes/vines.tscn" id="13_lsw33"]
+[ext_resource type="Shader" uid="uid://ufll7js0ehmd" path="res://Shaders/death2.tres" id="14_lsw33"]
 [ext_resource type="PackedScene" uid="uid://bnyir30c28u8u" path="res://Scenes/lily_pad.tscn" id="14_yghim"]
 [ext_resource type="PackedScene" uid="uid://c7jbtk1ed722f" path="res://Scenes/seed_pod.tscn" id="15_gtefn"]
+[ext_resource type="Script" uid="uid://ct6pugxou6k5p" path="res://Scripts/switch_audios.gd" id="17_5bhev"]
+[ext_resource type="AudioStream" uid="uid://f8i5rp6ecsyy" path="res://Music/main1.mp3" id="18_s7hy7"]
+[ext_resource type="AudioStream" uid="uid://b2l6n5iqpejr5" path="res://Music/cave1.mp3" id="19_pj2hh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hbvaa"]
+shader = ExtResource("3_5bhev")
+shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.800000038
+shader_parameter/pink_color = Color(1, 0.7, 0.94, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
+shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
+shader_parameter/blue_color_background = Color(0, 0.08, 0.17, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
+shader_parameter/blue_color_sky = Color(0, 0.22, 0.41, 1)
+shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
+shader_parameter/start_with_pink = false
+shader_parameter/darkness_on = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mwmob"]
 shader = ExtResource("3_5bhev")
@@ -3526,7 +3548,7 @@ shader_parameter/darkness_on = false
 shader = ExtResource("3_5bhev")
 shader_parameter/intensity = 1.0
 shader_parameter/keep_color = 0.6
-shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
+shader_parameter/pink_color = Color(1, 0.7, 0.94, 1)
 shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
 shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
 shader_parameter/blue_color = Color(0, 0.51637006, 0.9156774, 1)
@@ -4706,7 +4728,7 @@ shader_parameter/keep_color = 0.6
 shader_parameter/pink_color = Color(1, 0.66, 0.94, 1)
 shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
 shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
-shader_parameter/blue_color = Color(0, 0.29406863, 0.4725, 1)
+shader_parameter/blue_color = Color(0, 0.57, 1, 1)
 shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
 shader_parameter/blue_color_background = Color(0, 0.35, 0.63, 1)
 shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
@@ -4715,16 +4737,24 @@ shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
 shader_parameter/start_with_pink = false
 shader_parameter/darkness_on = false
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lsw33"]
+shader = ExtResource("14_lsw33")
+shader_parameter/ColorParameter = Color(0, 0, 0, 1)
+shader_parameter/FloatParameter = 0.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_so54a"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_3qx1c"]
 polygon = PackedVector2Array(2736, 80, 2768, 80, 2768, 64, 2800, 64, 2800, 48, 2911, 48, 2911, 64, 3024, 64, 3024, 16, 3152, 16, 3152, 64, 3184, 64, 3184, 48, 3472, 48, 3472, -32, 3552, -32, 3552, 16, 3615, 16, 3615, 32, 3744, 32, 3744, 48, 3968, 48, 3968, -17, 3888, -16, 3888, -96, 3568, -96, 3568, -128, 3936, -128, 3936, -64, 4016, -64, 4016, 127, 2736, 127)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
+size = Vector2(20, 60)
+
 [node name="TestLevel" type="Node2D" unique_id=348304355]
 
 [node name="Player" parent="." unique_id=258159536 groups=["Player"] instance=ExtResource("1_5df8c")]
 unique_name_in_owner = true
-position = Vector2(-2776, 42)
+position = Vector2(1337, -119)
 is_starting_form_male = false
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=534993834]
@@ -4741,7 +4771,8 @@ script = ExtResource("2_hxk8l")
 texture_filter = 1
 
 [node name="TileWood" type="TileMapLayer" parent="Node2D" unique_id=1540119889 groups=["wood"]]
-tile_map_data = PackedByteArray("AABa//z/AQAAAAEAAABa//3/AQAAAAMAAABa//7/AQAAAAIAAABa////AQAAAAMAAABa/wAAAQAAAAMAAABa/wEAAQAAAAQAAABb//z/AQAEAAEAAABb//3/AQAEAAMAAABb//7/AQAEAAMAAABb////AQAEAAMAAABb/wAAAQAFAAIAAABb/wEAAQABAAQAAABc/wAAAQACAAEAAABc/wEAAQABAAQAAABd/wAAAQACAAEAAABd/wEAAQABAAQAAABe/wAAAQADAAEAAABe/wEAAQADAAQAAABf/wAAAQADAAEAAABf/wEAAQADAAQAAABg/wAAAQABAAEAAABg/wEAAQADAAQAAABh/wAAAQACAAEAAABh/wEAAQACAAQAAABi/wAAAQABAAEAAABi/wEAAQADAAQAAABj/wAAAQABAAEAAABj/wEAAQACAAQAAABk/wAAAQADAAEAAABk/wEAAQADAAQAAABl/wAAAQACAAEAAABl/wEAAQADAAQAAABm/wAAAQAEAAEAAABm/wEAAQAEAAQAAAA=")
+material = SubResource("ShaderMaterial_hbvaa")
+tile_map_data = PackedByteArray("AABa//z/AQAAAAEAAABa//3/AQAAAAMAAABa//7/AQAAAAIAAABa////AQAAAAMAAABa/wAAAQAAAAMAAABa/wEAAQAAAAQAAABb//z/AQAEAAEAAABb//3/AQAEAAMAAABb//7/AQAEAAMAAABb////AQAEAAMAAABb/wAAAQAFAAIAAABb/wEAAQABAAQAAABc/wAAAQACAAEAAABc/wEAAQABAAQAAABd/wAAAQACAAEAAABd/wEAAQABAAQAAABe/wAAAQADAAEAAABe/wEAAQADAAQAAABf/wAAAQADAAEAAABf/wEAAQADAAQAAABg/wAAAQABAAEAAABg/wEAAQADAAQAAABh/wAAAQACAAEAAABh/wEAAQACAAQAAABi/wAAAQABAAEAAABi/wEAAQADAAQAAABj/wAAAQABAAEAAABj/wEAAQACAAQAAABk/wAAAQADAAEAAABk/wEAAQADAAQAAABl/wAAAQACAAEAAABl/wEAAQADAAQAAABm/wAAAQAEAAEAAABm/wEAAQAEAAQAAABiAOX/AQAAAAEAAABiAOb/AQAAAAMAAABiAOf/AQAAAAIAAABiAOj/AQAAAAMAAABiAOn/AQAAAAMAAABiAOr/AQAAAAQAAABjAOX/AQAEAAEAAABjAOb/AQAEAAMAAABjAOf/AQAEAAMAAABjAOj/AQAEAAMAAABjAOn/AQAFAAIAAABjAOr/AQABAAQAAABkAOn/AQACAAEAAABkAOr/AQABAAQAAABlAOn/AQACAAEAAABlAOr/AQABAAQAAABmAOn/AQADAAEAAABmAOr/AQADAAQAAABnAOn/AQADAAEAAABnAOr/AQADAAQAAABoAOn/AQABAAEAAABoAOr/AQAHAAAAAABoAOv/AQAAAAQAAABpAOn/AQACAAEAAABpAOr/AQAFAAAAAABpAOv/AQAEAAQAAABqAOn/AQABAAEAAABqAOr/AQADAAQAAABrAOn/AQABAAEAAABrAOr/AQACAAQAAABsAOn/AQADAAEAAABsAOr/AQADAAQAAABtAOn/AQACAAEAAABtAOr/AQADAAQAAABuAOn/AQAEAAEAAABuAOr/AQAEAAQAAABwAOv/AQAAAAEAAABwAOz/AQAAAAMAAABwAO3/AQAAAAIAAABwAO7/AQAAAAMAAABwAO//AQAAAAMAAABwAPD/AQAAAAQAAABxAOv/AQAEAAEAAABxAOz/AQAEAAMAAABxAO3/AQAEAAMAAABxAO7/AQAEAAMAAABxAO//AQAFAAIAAABxAPD/AQABAAQAAAByAO//AQACAAEAAAByAPD/AQABAAQAAABzAO//AQACAAEAAABzAPD/AQABAAQAAAB0AO//AQADAAEAAAB0APD/AQADAAQAAAB1AO//AQADAAEAAAB1APD/AQADAAQAAAB2AO//AQABAAEAAAB2APD/AQAHAAAAAAB2APH/AQAAAAQAAAB3AO//AQACAAEAAAB3APD/AQAFAAAAAAB3APH/AQAEAAQAAAB4AO//AQABAAEAAAB4APD/AQADAAQAAAB5AO//AQABAAEAAAB5APD/AQACAAQAAAB6AO//AQADAAEAAAB6APD/AQADAAQAAAB7AO//AQACAAEAAAB7APD/AQADAAQAAAB8AO//AQAEAAEAAAB8APD/AQAEAAQAAAA=")
 tile_set = ExtResource("4_8jjde")
 
 [node name="TileHazards" type="TileMapLayer" parent="Node2D" unique_id=1903880506 groups=["hazards"]]
@@ -4856,9 +4887,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("9_w4iw1")
+texture = ExtResource("10_lsw33")
 script = ExtResource("10_5uhm8")
 metadata/_edit_use_anchors_ = true
+
+[node name="DeathLayer" type="CanvasLayer" parent="Node2D" unique_id=1224377877]
+layer = 10
+script = ExtResource("12_ptvuw")
+vine_scene = ExtResource("13_lsw33")
+
+[node name="ColorRect" type="ColorRect" parent="Node2D/DeathLayer" unique_id=318360927]
+material = SubResource("ShaderMaterial_lsw33")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Area2D" parent="Node2D" unique_id=172644443 instance=ExtResource("11_j63q7")]
 position = Vector2(568, -520)
@@ -4984,6 +5028,27 @@ position = Vector2(249, 71)
 
 [node name="RigidBody2D2" parent="." unique_id=34545748 instance=ExtResource("15_gtefn")]
 position = Vector2(230, 71)
+
+[node name="SwitchMusicArea" type="Area2D" parent="." unique_id=753987873]
+position = Vector2(2713, 75)
+script = ExtResource("17_5bhev")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwitchMusicArea" unique_id=379290884]
+position = Vector2(3, -12)
+shape = SubResource("RectangleShape2D_n42b0")
+
+[node name="AudioStreamMain" type="AudioStreamPlayer" parent="SwitchMusicArea" unique_id=2085534391]
+stream = ExtResource("18_s7hy7")
+volume_db = -3.0
+
+[node name="AudioStreamCave" type="AudioStreamPlayer" parent="SwitchMusicArea" unique_id=428761613]
+stream = ExtResource("19_pj2hh")
+
+[node name="Timer" type="Timer" parent="SwitchMusicArea" unique_id=1278242955]
+wait_time = 2.5
+one_shot = true
+
+[connection signal="body_entered" from="SwitchMusicArea" to="SwitchMusicArea" method="_on_body_entered"]
 
 [editable path="Node2D/Mirror5"]
 [editable path="Node2D/Mirror3"]

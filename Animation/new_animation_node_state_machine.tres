@@ -1,0 +1,51 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://ysl7qtj0x6oy"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yv2tg"]
+animation = &"idle_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q3xr7"]
+animation = &"idle_right"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_b6rf2"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_yv2tg")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"idle_left"
+blend_point_1/node = SubResource("AnimationNodeAnimation_q3xr7")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"idle_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b6rf2"]
+animation = &"run_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i0425"]
+animation = &"run_left"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_i0425"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_b6rf2")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"run_right"
+blend_point_1/node = SubResource("AnimationNodeAnimation_i0425")
+blend_point_1/pos = -1.0
+blend_point_1/name = &"run_left"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hhwgm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b6rf2"]
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i0425"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[resource]
+states/Start/position = Vector2(197, 100)
+states/idle/node = SubResource("AnimationNodeBlendSpace1D_b6rf2")
+states/idle/position = Vector2(347, 100)
+states/running/node = SubResource("AnimationNodeBlendSpace1D_i0425")
+states/running/position = Vector2(502, 100)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_hhwgm"), "idle", "running", SubResource("AnimationNodeStateMachineTransition_b6rf2"), "running", "idle", SubResource("AnimationNodeStateMachineTransition_i0425")]
+graph_offset = Vector2(-67, 18)

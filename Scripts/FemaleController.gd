@@ -40,10 +40,12 @@ func dashing(direction : Vector2, _player : PlayerController, _input: PlayerInpu
 		if direction == Vector2.UP:
 			_player.velocity.y = -dash_distance_up
 			cooldown_left = dash_up_cooldown
+			_player.character_state(Character.State.DASH_UP)
 			is_dashing_up = true
 			return
 		else:
 			timer.start(dash_time)
+			_player.character_state(Character.State.DASH)
 			is_dashing = true
 
 	if is_dashing:
@@ -72,10 +74,7 @@ func umbrella_up(_player: PlayerController, _input: PlayerInput, _delta: float):
 
 
 func physics_update(_player: PlayerController, _input: PlayerInput, _delta: float) -> void:
-	if _input.direction:
-		_player.velocity.x = move_toward(_player.velocity.x, _player.walk_speed * _input.direction, _player.walk_speed * acceleration)
-	else:
-		_player.velocity.x = move_toward(_player.velocity.x, 0, _player.walk_speed * deceleration)
+	_player.move()
 
 	var is_gliding := false
 	var angle_zones = mouse_angle_zones
@@ -123,9 +122,7 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 		if is_gliding and _player.velocity.y > glide_fall_speed and not is_dashing_up:
 			_player.velocity.y = move_toward(_player.velocity.y, glide_fall_speed, glide_brake * _delta)
 
-	if _player.input.jump_pressed and (_player.is_on_floor() or !_player.coyote_timer.is_stopped()):
-		_player.velocity.y = _player.get_jump_velocity(_player.jump_height, _player.get_gravity().y)
-		_player.coyote_timer.stop();
+	_player.jump()
 
 func get_form_name() -> String:
 	return "Female"

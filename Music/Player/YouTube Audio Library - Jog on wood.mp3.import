@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5bp0jfdttwwf"
+path="res://.godot/imported/YouTube Audio Library - Jog on wood.mp3-5e28c9d4f0816f8d7885b51d55fc6a04.mp3str"
+
+[deps]
+
+source_file="res://Music/Player/YouTube Audio Library - Jog on wood.mp3"
+dest_files=["res://.godot/imported/YouTube Audio Library - Jog on wood.mp3-5e28c9d4f0816f8d7885b51d55fc6a04.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

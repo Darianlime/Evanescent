@@ -22,6 +22,8 @@ var cooldown_left := 0.0
 var is_dashing = false
 var dash_vector = Vector2.ZERO
 var launch_time_left := 0.0
+var reeling = false
+var is_launched = false
 
 func _on_dash_timer_timeout():
 	is_dashing = false
@@ -35,9 +37,7 @@ func init(_player: PlayerController) -> void:
 func process_update(_player: PlayerController, _delta: float) -> void:
 	if !chain_gun:
 		return
-	if chain_gun.is_shooting:
-		chain_gun.update_chain(_delta) 
-	elif chain_gun.is_physics_chain:
+	if chain_gun.is_physics_chain:
 		chain_gun.update_physics_chain()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -52,9 +52,11 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 		is_dashing = true
 		_player.velocity.y = _player.get_jump_velocity(_player.jump_height, _player.get_gravity().y)
 		_player.velocity.x = -side * wall_bounce_speed
+		_player.character_state(Character.State.JUMP)
 		return  
 
 	if _player.is_on_floor():
+		is_launched = false
 		launch_time_left = 0.0 
 
 	if not _player.is_on_floor():
@@ -63,18 +65,13 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 	if chain_gun && chain_gun.is_grappling && !_player.is_on_floor():
 		_player.coyote_timer.stop();
 		if _input.direction:
-			_player.velocity.x += _input.direction * swing_speed * acceleration 
+			_player.velocity.x += _input.direction * swing_speed * _player.acceleration 
 	elif launch_time_left > 0.0:
 		pass  
 	else:
-		if _input.direction:
-			_player.velocity.x = move_toward(_player.velocity.x, _player.walk_speed * _input.direction, _player.walk_speed * acceleration)
-		else:
-			_player.velocity.x = move_toward(_player.velocity.x, 0, _player.walk_speed * deceleration)
+		_player.move()
 
-	if _player.input.jump_pressed and (_player.is_on_floor() or !_player.coyote_timer.is_stopped()):
-		_player.velocity.y = _player.get_jump_velocity(_player.jump_height, _player.get_gravity().y)
-		_player.coyote_timer.stop();
+	_player.jump()
 
 
 func physics_update_after_move_and_slide(_player: PlayerController, _input: PlayerInput, _delta: float) -> void:
@@ -84,12 +81,23 @@ func physics_update_after_move_and_slide(_player: PlayerController, _input: Play
 	if _input.shoot_pressed:
 		chain_gun = chain_gun_scene.instantiate()
 		get_tree().current_scene.add_child(chain_gun)
-		chain_gun.chain_reel_timer = chain_gun.get_node("ChainReelTimer")
 		chain_gun.chain_line = chain_gun.get_node("Line2D")
 		chain_gun.initialize(_player, _player.pin_joint)
 		chain_gun.shoot_chain(_player, _input)
 
-	if !chain_gun:
+	if chain_gun and chain_gun.is_shooting:
+		chain_gun.update_chain(_delta)
+
+	if _input.reel_pressed:
+		reeling = true
+
+	if reeling and chain_gun:
+		chain_gun.reel_chain(_delta)
+
+	_player.wind_active = (is_instance_valid(chain_gun) and chain_gun.is_grappling) or launch_time_left > 0.0 or is_launched
+
+	if not chain_gun:
+		reeling = false
 		return
 
 	if chain_gun.is_retracting:
@@ -99,14 +107,10 @@ func physics_update_after_move_and_slide(_player: PlayerController, _input: Play
 	if _input.jump_pressed:
 		if chain_gun.is_grappling and not abs(wall_side(_player)):         
 			launch_from_rope(_player, _input)
+			is_launched = true
 		chain_gun.retract_chain()
 	elif _input.shoot_released:
 		chain_gun.retract_chain()
-
-	if _input.reel_pressed:
-		chain_gun.chain_reel_timer.stop()
-
-	chain_gun.reel_chain(_delta)
 
 func launch_from_rope(_player: PlayerController, _input: PlayerInput) -> void:
 	var dir := signf(_player.velocity.x) 
@@ -124,24 +128,28 @@ func launch_from_rope(_player: PlayerController, _input: PlayerInput) -> void:
 func apply_grapple_constraint(_player: PlayerController):
 	if !chain_gun:
 		return
-	if !chain_gun.is_grappling || !chain_gun.is_retracting:
+	if !chain_gun.is_grappling || chain_gun.is_retracting:
 		return
 
 	var anchor: Vector2 = chain_gun.grapple_point
-	var rope_length: float = chain_gun.rope_length
-
 	var offset := _player.global_position - anchor
 	var distance := offset.length()
+	if distance <= chain_gun.rope_length or distance < 0.001:
+		return
 
-	if distance > rope_length:
-		var outward_direction := offset.normalized()
+	var outward := offset / distance
+	var pull := anchor + outward * chain_gun.rope_length - _player.global_position
 
-		_player.global_position = anchor + outward_direction * rope_length
+	var hit := _player.move_and_collide(pull)
+	if hit:
+		_player.move_and_collide(hit.get_remainder().slide(hit.get_normal()))
+		_player.velocity = _player.velocity.slide(hit.get_normal())
+		chain_gun.rope_length = maxf(chain_gun.rope_length, _player.global_position.distance_to(anchor))
 
-		var outward_speed := _player.velocity.dot(outward_direction)
-
-		if outward_speed > 0.0:
-			_player.velocity -= outward_direction * outward_speed
+	var new_outward := (_player.global_position - anchor).normalized()
+	var outward_speed := _player.velocity.dot(new_outward)
+	if outward_speed > 0.0:
+		_player.velocity -= new_outward * outward_speed
 
 func wall_side(player: PlayerController) -> int:  
 	for dir in [-1, 1]:
