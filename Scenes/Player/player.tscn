@@ -12,6 +12,11 @@
 [ext_resource type="AudioStream" uid="uid://cpl0yrt5rq63l" path="res://Music/Player/grapple_hit_wood.mp3" id="11_74mp2"]
 [ext_resource type="AudioStream" uid="uid://dydx5fnjp2s5f" path="res://Music/Player/hup_male_3.mp3" id="12_7g0yx"]
 [ext_resource type="AudioStream" uid="uid://bwadjtnhi46g4" path="res://Music/Player/wind_blowing_1.mp3" id="12_oikmp"]
+[ext_resource type="AudioStream" uid="uid://b45gqsv63akah" path="res://Music/Player/female_jump1.wav" id="12_r5xpd"]
+[ext_resource type="AudioStream" uid="uid://djp60oi8chbca" path="res://Music/Player/female_jump2.wav" id="13_ks1b7"]
+[ext_resource type="AudioStream" uid="uid://ccahfiexhmc7p" path="res://Music/Player/female_jump3.wav" id="14_hnuln"]
+[ext_resource type="AudioStream" uid="uid://b7bs54hn3ws5b" path="res://Music/Player/female_jump4.wav" id="15_aqm4k"]
+[ext_resource type="AudioStream" uid="uid://dstmlfnjum55t" path="res://Music/Player/grapplenotwoof.wav" id="16_ks1b7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
 size = Vector2(10, 26)
@@ -21,6 +26,13 @@ streams_count = 3
 stream_0/stream = ExtResource("10_oikmp")
 stream_1/stream = ExtResource("11_06tpx")
 stream_2/stream = ExtResource("12_7g0yx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_oikmp"]
+streams_count = 4
+stream_0/stream = ExtResource("12_r5xpd")
+stream_1/stream = ExtResource("13_ks1b7")
+stream_2/stream = ExtResource("14_hnuln")
+stream_3/stream = ExtResource("15_aqm4k")
 
 [node name="Player" type="CharacterBody2D" unique_id=258159536]
 script = ExtResource("1_xpcdj")
@@ -46,6 +58,8 @@ script = ExtResource("3_htcer")
 sounds = Dictionary[int, AudioStream]({
 0: ExtResource("3_mtuoh"),
 3: SubResource("AudioStreamRandomizer_hyl1w"),
+4: SubResource("AudioStreamRandomizer_oikmp"),
+6: ExtResource("16_ks1b7"),
 7: ExtResource("11_74mp2"),
 9: ExtResource("7_jlvik"),
 10: ExtResource("10_jhyir"),

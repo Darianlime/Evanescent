@@ -4757,10 +4757,6 @@ scale = Vector2(1, 1.63)
 position = Vector2(1456, -113)
 clockwise = true
 
-[node name="ColorRect" parent="Node2D/Mirror2" index="0" unique_id=729458197]
-offset_left = -14.0
-offset_right = 18.0
-
 [node name="CollisionShape2D" parent="Node2D/Mirror2/Area2D" parent_id_path=PackedInt32Array(2254528, 1668320896) index="0" unique_id=761117901]
 scale = Vector2(1, 14.45)
 
@@ -4769,9 +4765,6 @@ scale = Vector2(1, 9.36)
 
 [node name="Mirror6" parent="Node2D" unique_id=709088019 instance=ExtResource("8_2yvf5")]
 position = Vector2(-1694, 160)
-
-[node name="ColorRect" parent="Node2D/Mirror6" index="0" unique_id=729458197]
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" parent="Node2D/Mirror6/Area2D" parent_id_path=PackedInt32Array(709088019, 1668320896) index="0" unique_id=761117901]
 scale = Vector2(1, 8.835)

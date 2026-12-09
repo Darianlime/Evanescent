@@ -30,19 +30,19 @@ var is_reeling = false
 @export var shoot_speed = 1000.0
 @export var reel_speed := 400.0
 @export var min_segments := 1       
-@export var chain_segments := 8
+@export var chain_segments := 16
 @export_range(0.0, 1.0) var straighten := 0.7
 @export var link_linear_damp := 3.0
 @export var link_angular_damp := 8.0
 @export var link_gravity_scale := 0.6
-var link_spacing := 16.0                
+var link_spacing := 8.0                
 var min_length: float:                
 	get:
 		return min_segments * link_spacing
 @export var wobble_amplitude := 20.0
 @export var wobble_frequency := 6.0
 
-var segment_length = 16.0
+var segment_length = 8.0
 var delay: float:
 	get:
 		return segment_length / shoot_speed

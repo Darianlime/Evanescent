@@ -1,5 +1,7 @@
 class_name PlayerController extends CharacterBody2D
 
+signal s_death()
+
 @onready var coyote_timer : Timer = $CoyoteTimer
 @onready var chain_spawn : Marker2D = $ChainSpawnMarker
 @onready var pin_joint : PinJoint2D = $PinJoint2D
@@ -50,6 +52,9 @@ var was_on_floor := false
 
 var last_facing_direction: float = 1.0
 
+var is_dead = false
+var death_pos : Vector2 = Vector2.ZERO
+
 func _ready() -> void:
 	starting_form = male_form if is_starting_form_male else female_form
 	partner_form = female_form if is_starting_form_male else male_form
@@ -74,6 +79,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if is_dead:
+		camera.lock_to_position(death_pos)
+
 	if not keys_collected.is_empty() and is_on_floor():
 		keys_collected.clear()
 	current_player_form.process_update(self, delta)
@@ -97,11 +105,15 @@ func _physics_process(delta: float) -> void:
 
 	for i in range(get_slide_collision_count()):
 		if get_slide_collision(i).get_collider().is_in_group("hazards"):
-			for key in keys_collected:
-				key.reset_key()
-			keys_collected.clear()
-			death()
-			break
+			if not is_dead:
+				is_dead = true
+				for key in keys_collected:
+					key.reset_key()
+				keys_collected.clear()
+				death_pos = global_position
+				s_death.emit()
+				death()
+				break
 
 func death():
 	character_state(Character.State.DEATH)
@@ -181,6 +193,11 @@ func update_forms_mirror_clipping():
 		mirror_player_mat.set_shader_parameter("min_x", -active_mirror.MAX_CLIP)
 		mirror_player_mat.set_shader_parameter("max_x", active_mirror.mirror_clip_max_x)
 
+	for mat in [player_mat, mirror_player_mat]:
+		mat.set_shader_parameter("mirror_left", active_mirror.mirror_clip_min_x)
+		mat.set_shader_parameter("mirror_right", active_mirror.mirror_clip_max_x)
+		mat.set_shader_parameter("mirror_bottom", active_mirror.get_clip_bottom_y())
+
 func swap_form():
 	var new_pos = current_player_form.position - other_form.position
 	var current_pos = current_player_form.position
@@ -251,6 +268,8 @@ func character_state(current_state: Character.State):
 			player_sounds._play_sound(PlayerSounds.Sound.UMBRELLA_DASH_UP, false, false, 2, true)
 		Character.State.REELING:
 			player_sounds._play_sound(PlayerSounds.Sound.REELING, false, false, 2, true)
+		Character.State.GRAPPLE:
+			player_sounds._play_sound(PlayerSounds.Sound.GRAPPLING, false, false, 2, true)
 		Character.State.GRAPPLE_HIT:
 			player_sounds._play_sound(PlayerSounds.Sound.GRAPPLE_HIT, false, false, 2, true)
 		Character.State.DEATH:

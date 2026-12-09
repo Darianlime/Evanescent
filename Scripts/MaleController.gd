@@ -15,6 +15,7 @@ class_name MaleController extends Character
 @export var wall_check_distance := 2.0
 @export var wall_bounce_speed := 110.0
 @export var wall_bounce_lock := 0.2
+
 const chain_gun_scene = preload("res://Scenes/Player/chain_gun.tscn")
 var is_jump_held := false
 var new_jump_height : float = 0.0
@@ -83,6 +84,7 @@ func physics_update_after_move_and_slide(_player: PlayerController, _input: Play
 		get_tree().current_scene.add_child(chain_gun)
 		chain_gun.chain_line = chain_gun.get_node("Line2D")
 		chain_gun.initialize(_player, _player.pin_joint)
+		_player.character_state(Character.State.GRAPPLE)
 		chain_gun.shoot_chain(_player, _input)
 
 	if chain_gun and chain_gun.is_shooting:

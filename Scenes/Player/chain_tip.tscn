@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bfcb1ehy7ildd"]
 
-[ext_resource type="Texture2D" uid="uid://d0b8jmrtipwak" path="res://Sprites/hook.jpg" id="1_62wx6"]
 [ext_resource type="Script" uid="uid://d1vvcnaspthm7" path="res://Scripts/ChainTipCollision.gd" id="1_ad8wi"]
+[ext_resource type="Texture2D" uid="uid://djsbuqokyn4kx" path="res://Sprites/hook.png" id="2_ad8wi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j72mt"]
-size = Vector2(6, 10)
+size = Vector2(8, 8)
 
 [node name="Hook" type="RigidBody2D" unique_id=1953300925]
 collision_layer = 2
@@ -12,18 +12,17 @@ collision_mask = 2
 script = ExtResource("1_ad8wi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2118170927]
-position = Vector2(1.1920929e-07, -5)
-scale = Vector2(0.026905833, 0.02849003)
-texture = ExtResource("1_62wx6")
-flip_h = true
-flip_v = true
+texture_filter = 1
+position = Vector2(1.1920929e-07, -4)
+rotation = -1.5707964
+texture = ExtResource("2_ad8wi")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1964352928]
 collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1986089439]
-position = Vector2(0, -5)
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_j72mt")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
