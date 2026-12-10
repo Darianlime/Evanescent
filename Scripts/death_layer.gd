@@ -4,16 +4,21 @@ extends CanvasLayer
 @export var number_of_vines : int = 64
 @export var sprite_scale : int = 3
 
+var vine_tween: Tween
 var vines : Array[Line2D] = []
 
 func _on_player_s_death() -> void:
 	clear_vines()
 	grow_vines()
 
+func _on_player_e_death() -> void:
+	print("clear_vines")
+	clear_vines()
+
 func grow_vines() -> void:
 	var screen_size := get_viewport().get_visible_rect().size
 
-	var vine_tween: Tween = create_tween()
+	vine_tween = create_tween()
 	vine_tween.set_parallel(true)
 
 	for i in range(number_of_vines):
@@ -84,6 +89,9 @@ func update_wave_vine(vine: Line2D, start_pos: Vector2, end_pos: Vector2, progre
 		vine.add_point(start_pos + (dir * dist) + (perp * wave_offset))
 
 func clear_vines():
+	if vine_tween and vine_tween.is_valid():
+		vine_tween.kill()
+	vine_tween = null
 	for vine in vines:
 		if is_instance_valid(vine):
 			vine.queue_free()

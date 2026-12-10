@@ -18,5 +18,6 @@ func _on_player_s_death() -> void:
 	var tween := create_tween()
 	tween.tween_property(sub_container.material, "shader_parameter/integrity", 1.0, 2.0).from(0.0)
 
-	
-	
+func _on_player_e_death() -> void:
+	print("set to zerp")
+	sub_container.material.set_shader_parameter("integrity", 0.0)

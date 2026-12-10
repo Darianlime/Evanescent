@@ -75,8 +75,6 @@ func _process(_delta: float) -> void:
 		if camera_locked_to_target:     
 			update_camera_lock(false)
 		return
-	if player.is_dead:
-		return
 	update_camera_lock(true)      
 	update_spiral_center()    
 	var t := clampf(calc_progress(), 0.0, 1.0)

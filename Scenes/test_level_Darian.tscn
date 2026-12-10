@@ -5101,12 +5101,14 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(-2413, 14)
 
 [node name="SignUI" parent="." unique_id=879630989 instance=ExtResource("16_5uhm8")]
-offset_left = -2683.0
-offset_top = 64.0
-offset_right = -2651.0
-offset_bottom = 96.0
+offset_left = -2682.0
+offset_top = 65.0
+offset_right = -2650.0
+offset_bottom = 97.0
 text = "Grapple: [img]res://Sprites/sign_1.png[/img] asdfa"
 
+[connection signal="e_death" from="Player" to="." method="_on_player_e_death"]
+[connection signal="e_death" from="Player" to="Node2D/DeathLayer" method="_on_player_e_death"]
 [connection signal="s_death" from="Player" to="." method="_on_player_s_death"]
 [connection signal="s_death" from="Player" to="Node2D/DeathLayer" method="_on_player_s_death"]
 [connection signal="body_entered" from="SwitchMusicArea" to="SwitchMusicArea" method="_on_body_entered"]

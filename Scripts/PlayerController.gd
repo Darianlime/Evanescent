@@ -1,6 +1,7 @@
 class_name PlayerController extends CharacterBody2D
 
 signal s_death()
+signal e_death()
 
 @onready var coyote_timer : Timer = $CoyoteTimer
 @onready var chain_spawn : Marker2D = $ChainSpawnMarker
@@ -54,6 +55,8 @@ var last_facing_direction: float = 1.0
 
 var is_dead = false
 var death_pos : Vector2 = Vector2.ZERO
+var death_timer : Timer = Timer.new()
+
 
 func _ready() -> void:
 	starting_form = male_form if is_starting_form_male else female_form
@@ -77,10 +80,21 @@ func _ready() -> void:
 	current_player_form.animation_tree.active = true
 	current_player_form.animation_tree["parameters/playback"].start("idle")
 
+	death_timer.wait_time = 2.0
+	death_timer.one_shot = true
+	add_child(death_timer)
+	death_timer.timeout.connect(_death_timer_timeut)
+
+func _death_timer_timeut():
+	print("death_timer_out")
+	e_death.emit()
 
 func _process(delta: float) -> void:
 	if is_dead:
+		is_dead = false
+		print("death_timer_start")
 		camera.lock_to_position(death_pos)
+		death_timer.start()
 
 	if not keys_collected.is_empty() and is_on_floor():
 		keys_collected.clear()
