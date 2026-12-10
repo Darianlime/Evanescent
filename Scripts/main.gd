@@ -4,7 +4,6 @@ extends Node2D
 @onready var sub_viewport: SubViewport = $CanvasLayer/SubViewportContainer/SubViewport
 @onready var sub_camera: Camera2D = $CanvasLayer/SubViewportContainer/SubViewport/Camera2D
 @onready var sub_container: SubViewportContainer = $CanvasLayer/SubViewportContainer
-@onready var target_marker: Marker2D = $CameraTargetMarker
 
 func _ready() -> void:
 	sub_viewport.world_2d = get_viewport().world_2d
