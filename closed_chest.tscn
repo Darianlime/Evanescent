@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ckyk8jgw8775"]
+
+[ext_resource type="Texture2D" uid="uid://dh32k0qjl05ha" path="res://Sprites/Tiles.png" id="1_lkibi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = ExtResource("1_lkibi")
+region = Rect2(288, 272, 32, 32)
+
+[node name="Node2D" type="Node2D" unique_id=119835881]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=717368146]
+texture_filter = 1
+texture = SubResource("AtlasTexture_g4v7s")
