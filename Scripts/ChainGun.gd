@@ -131,14 +131,15 @@ func reel_chain(delta):
 func retract_chain():
 	if is_retracting:
 		return
-
+	is_retracting = true 
 	is_chain_tip_hit = true
-	is_retracting = true
 	is_shooting = false
 	is_physics_chain = false
 	is_grappling = false
 	is_reeling = false
+	retract.call_deferred()
 
+func retract():
 	if hit_joint:
 		hit_joint.queue_free()
 		hit_joint = null
@@ -157,6 +158,9 @@ func retract_chain():
 		joint.node_b = NodePath()
 
 		chain.freeze = true
+	
+	if chain_tip:
+		chain_tip.freeze = true
 
 	while chains.size() > 0:
 		var first_chain = chains.pop_front()

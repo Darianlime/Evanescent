@@ -71,6 +71,7 @@ constant = Color(1, 0, 0, 1)
 constant = 1.5707964
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_hlkyt"]
+constant = 0.934
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_q1yqu"]
 constant = 3.1415927

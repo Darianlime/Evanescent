@@ -47,6 +47,7 @@ var checkpoint_mirror : Mirror
 
 var keys_collected : Array[Key] = []
 var key_count : int = 0
+var all_keys_in_scene : int = 0
 
 var is_floating := false
 var was_on_floor := false
@@ -79,8 +80,9 @@ func _ready() -> void:
 
 	current_player_form.animation_tree.active = true
 	current_player_form.animation_tree["parameters/playback"].start("idle")
+	camera.focus_on(current_player_form)
 
-	death_timer.wait_time = 2.0
+	death_timer.wait_time = 1.0
 	death_timer.one_shot = true
 	add_child(death_timer)
 	death_timer.timeout.connect(_death_timer_timeut)
@@ -88,13 +90,16 @@ func _ready() -> void:
 func _death_timer_timeut():
 	print("death_timer_out")
 	e_death.emit()
+	is_dead = false
+	var sub: Camera2D = get_tree().current_scene.sub_camera
+	# sub.snap_to(current_player_form)
+	camera.copy_view_from(sub, current_player_form)
 
 func _process(delta: float) -> void:
-	if is_dead:
-		is_dead = false
-		print("death_timer_start")
-		camera.lock_to_position(death_pos)
+	if is_dead and death_timer.is_stopped():
 		death_timer.start()
+		input.disable_for(death_timer.wait_time)
+		camera.lock_to_position(death_pos)
 
 	if not keys_collected.is_empty() and is_on_floor():
 		keys_collected.clear()
@@ -120,16 +125,16 @@ func _physics_process(delta: float) -> void:
 	for i in range(get_slide_collision_count()):
 		if get_slide_collision(i).get_collider().is_in_group("hazards"):
 			if not is_dead:
-				is_dead = true
-				for key in keys_collected:
-					key.reset_key()
-				keys_collected.clear()
-				death_pos = global_position
-				s_death.emit()
 				death()
 				break
 
 func death():
+	is_dead = true
+	for key in keys_collected:
+		key.reset_key()
+	keys_collected.clear()
+	death_pos = global_position
+	s_death.emit()
 	character_state(Character.State.DEATH)
 	await get_tree().physics_frame
 	if checkpoint_mirror == null:       
@@ -179,7 +184,7 @@ func update_active_mirror() -> void:
 	if active_mirror:
 		other_form_postiion_swap()
 	active_mirror = best
-
+	print("active mirror")
 	if active_mirror:
 		other_form_postiion_swap()
 		update_forms_mirror_clipping();

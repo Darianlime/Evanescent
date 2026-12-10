@@ -16,7 +16,7 @@ uniform float zoom = 1.0;
 uniform vec2 zoom_uv = vec2(0.5,0.5);
 //uniform float sheen_progress : hint_range(0.0, 1.0, 0.1) = 0.0;
 
-uniform vec2 source_uv = vec2(0.5, 0.5); 
+uniform vec2 source_uv = vec2(0.5, 0.745); 
 
 void fragment() {
 	vec4 behind = texture(screen_tex, SCREEN_UV);

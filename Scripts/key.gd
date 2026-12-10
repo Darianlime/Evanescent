@@ -3,6 +3,9 @@ class_name Key extends Area2D
 @onready var player: PlayerController = %Player
 var collected := false
 
+func _ready() -> void:
+	player.all_keys_in_scene += 1
+
 func _on_body_entered(body: Node2D) -> void:
 	if collected or body != player:
 		return

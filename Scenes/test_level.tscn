@@ -22,9 +22,9 @@
 [ext_resource type="PackedScene" uid="uid://ccucryxyfr5lo" path="res://Scenes/sign_ui.tscn" id="17_p51s7"]
 [ext_resource type="Shader" uid="uid://sdr4o2fc5jmk" path="res://Shaders/death3.gdshader" id="18_c8cyl"]
 [ext_resource type="Script" uid="uid://ct6pugxou6k5p" path="res://Scripts/switch_audios.gd" id="20_y42of"]
-[ext_resource type="AudioStream" uid="uid://f8i5rp6ecsyy" path="res://Music/main1.mp3" id="21_0j4h4"]
-[ext_resource type="AudioStream" uid="uid://b2l6n5iqpejr5" path="res://Music/cave1.mp3" id="22_v608p"]
+[ext_resource type="AudioStream" uid="uid://cq8vq6u3j3sdd" path="res://Music/newdraftmain.mp3" id="23_v608p"]
 [ext_resource type="PackedScene" uid="uid://chvy6xkdydfb4" path="res://Scenes/sign_text.tscn" id="23_y42of"]
+[ext_resource type="AudioStream" uid="uid://cryisjuisrd7g" path="res://Music/newdraftcave.mp3" id="24_0212m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mwmob"]
 shader = ExtResource("3_3ihge")
@@ -4839,12 +4839,12 @@ size = Vector2(32, 140)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_375gp"]
 size = Vector2(20, 60)
 
-[node name="TestLevel" type="Node2D" unique_id=348304355]
+[node name="TestLevel2" type="Node2D" unique_id=348304355]
 script = ExtResource("1_fbmvr")
 
 [node name="Player" parent="." unique_id=258159536 groups=["Player"] instance=ExtResource("6_mwmob")]
 unique_name_in_owner = true
-position = Vector2(-3408, 0)
+position = Vector2(1366, -122)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=534993834]
 offset = Vector2(0, -80)
@@ -5371,11 +5371,11 @@ position = Vector2(15, -11)
 shape = SubResource("RectangleShape2D_375gp")
 
 [node name="AudioStreamMain" type="AudioStreamPlayer" parent="SwitchMusicArea" unique_id=1483484929]
-stream = ExtResource("21_0j4h4")
+stream = ExtResource("23_v608p")
 volume_db = -3.0
 
 [node name="AudioStreamCave" type="AudioStreamPlayer" parent="SwitchMusicArea" unique_id=770426593]
-stream = ExtResource("22_v608p")
+stream = ExtResource("24_0212m")
 
 [node name="Timer" type="Timer" parent="SwitchMusicArea" unique_id=1948000636]
 wait_time = 2.5

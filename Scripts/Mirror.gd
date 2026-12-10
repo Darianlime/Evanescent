@@ -28,6 +28,8 @@ var is_player_coming_left := true
 var entered_from_left := true
 var mirror_size := Vector2.ZERO
 
+var sub_camera_locked := false
+
 var spiral_progress := 0.0:
 	set(value):
 		value = clampf(value, 0.0, 1.0)
@@ -71,11 +73,24 @@ func _ready() -> void:
 		progress_end = 0.0
 
 func _process(_delta: float) -> void:
-	if player.active_mirror != self:
-		if camera_locked_to_target:     
-			update_camera_lock(false)
+	var is_active := player.active_mirror == self
+	update_main_camera_lock(is_active and not player.is_dead)
+	update_sub_camera_lock(is_active and player.is_dead)
+	if not is_active:
 		return
-	update_camera_lock(true)      
+	# if player.is_dead:
+	# 	if player.active_mirror != self:
+		
+	# 		if camera_locked_to_target:
+	# 			update_sub_camera_lock(false)
+	# 		return
+	# 	update_sub_camera_lock(true)
+	# else:
+	# 	if player.active_mirror != self:
+	# 		if camera_locked_to_target:     
+	# 			update_camera_lock(false)
+	# 		return
+	# 	update_camera_lock(true)      
 	update_spiral_center()    
 	var t := clampf(calc_progress(), 0.0, 1.0)
 	if darkness_start:
@@ -103,14 +118,22 @@ func calc_progress() -> float:
 		var overlap = (global_position.x + mirror_half) - (player_x - player_half)
 		return 1.0 - overlap / travel
 
-func update_camera_lock(should_lock: bool) -> void:
-	if should_lock == camera_locked_to_target:
+func update_main_camera_lock(want_lock: bool) -> void:
+	var cam := player.camera
+	if want_lock and cam.lock_owner != self:
+		cam.lock_to_position(global_position, self)
+	elif not want_lock and cam.lock_owner == self:
+		cam.focus_on(player.current_player_form)
+
+func update_sub_camera_lock(should_lock: bool) -> void:
+	if should_lock == sub_camera_locked:
 		return
-	camera_locked_to_target = should_lock
+	sub_camera_locked = should_lock
+	var cam = get_tree().current_scene.sub_camera
 	if should_lock:
-		player.camera.lock_to_position(global_position)
+		cam.lock_to_position(global_position)
 	else:
-		player.camera.focus_on(player.current_player_form)
+		cam.focus_on(player.current_player_form)
 
 func update_spiral_center() -> void:
 	var vp := get_viewport()

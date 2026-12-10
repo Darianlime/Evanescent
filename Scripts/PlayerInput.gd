@@ -1,9 +1,15 @@
 class_name PlayerInput extends Node
 
 enum InputDevice {
-    KEYBOARD,
-    CONTROLLER
+	KEYBOARD,
+	CONTROLLER
 }
+
+var locked := false 
+var disable_left := 0.0 
+var disable = false:
+	get:
+		return locked or disable_left > 0.0
 
 var direction := 0.0
 var direction_v := 0.0
@@ -19,14 +25,30 @@ var reel_released := false
 
 var current_input_device = InputDevice.KEYBOARD
 
-# func _input(event: InputEvent) -> void:
-# 	if event is InputEventKey or event is InputEventMouse:
-# 		current_input_device = InputDevice.KEYBOARD
-# 	elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
-# 		current_input_device = InputDevice.CONTROLLER
+func clear_input() -> void:
+	direction = 0.0
+	direction_v = 0.0
+	jump_pressed = false
+	jump_released = false
+	dash_pressed = false
+	charge_jump_pressed = false
+	charge_jump_released = false
+	shoot_pressed = false
+	shoot_released = false
+	reel_pressed = false
+	reel_released = false
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func disable_for(seconds: float) -> void:
+	disable_left = maxf(disable_left, seconds)
+	clear_input()
+
 func _physics_process(_delta: float) -> void:	
+	disable_left = maxf(disable_left - _delta, 0.0)
+
+	if disable:
+		clear_input()
+		return
+
 	direction = signf(Input.get_axis("left", "right"))
 	direction_v = Input.get_axis("down", "up")
 	jump_pressed = Input.is_action_just_pressed("jump")

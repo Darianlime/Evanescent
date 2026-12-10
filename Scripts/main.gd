@@ -5,6 +5,8 @@ extends Node2D
 @onready var sub_camera: Camera2D = $CanvasLayer/SubViewportContainer/SubViewport/Camera2D
 @onready var sub_container: SubViewportContainer = $CanvasLayer/SubViewportContainer
 
+var death_tween: Tween
+
 func _ready() -> void:
 	sub_viewport.world_2d = get_viewport().world_2d
 	sub_camera.anchor_mode = main_camera.anchor_mode
@@ -14,9 +16,12 @@ func _ready() -> void:
 	sub_container.material.set_shader_parameter("camera_pixels", vp_tex)
 
 func _on_player_s_death() -> void:
-	var tween := create_tween()
-	tween.tween_property(sub_container.material, "shader_parameter/integrity", 1.0, 2.0).from(0.0)
+	if death_tween:
+		death_tween.kill()
+	death_tween = create_tween()
+	death_tween.tween_property(sub_container.material, "shader_parameter/integrity", 1.0, 1.0).from(0.0)
 
 func _on_player_e_death() -> void:
-	print("set to zerp")
+	if death_tween:
+		death_tween.kill()
 	sub_container.material.set_shader_parameter("integrity", 0.0)

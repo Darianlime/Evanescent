@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://byrw0clqamule"]
+
+[ext_resource type="Script" uid="uid://d3a2g7dpvxutb" path="res://Scripts/credits.gd" id="1_gryuy"]
+[ext_resource type="Texture2D" uid="uid://cr47urebjuspd" path="res://Sprites/credits_finalversionIswearlol.png" id="1_r18jl"]
+
+[node name="Control" type="Control" unique_id=665879444]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gryuy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1003347516]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_r18jl")
+
+[node name="Timer" type="Timer" parent="." unique_id=1004538377]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

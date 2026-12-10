@@ -101,7 +101,7 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_n42b0")
 
 [node name="RespawnPoint" type="Node2D" parent="." unique_id=1480849634]
-position = Vector2(25, 8)
+position = Vector2(32, 8)
 
 [node name="LockZone" type="Area2D" parent="." unique_id=632313563]
 monitorable = false

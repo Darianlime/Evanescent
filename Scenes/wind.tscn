@@ -2,7 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dip56iw5lbiyh" path="res://Scripts/wind.gd" id="1_4dp6s"]
 [ext_resource type="Texture2D" uid="uid://dh32k0qjl05ha" path="res://Sprites/Tiles.png" id="1_gc4i6"]
+[ext_resource type="Shader" uid="uid://cm5waameyvvd7" path="res://Shaders/Canvas.gdshader" id="2_btdmq"]
 [ext_resource type="Shader" uid="uid://cumhkgjm2ydwe" path="res://Shaders/wind.gdshader" id="3_4dp6s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6qt8c"]
+shader = ExtResource("2_btdmq")
+shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
+shader_parameter/pink_color = Color(1, 0.7, 0.94, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
+shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
+shader_parameter/blue_color_background = Color(0, 0.08, 0.17, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
+shader_parameter/blue_color_sky = Color(0, 0.22, 0.41, 1)
+shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
+shader_parameter/start_with_pink = false
+shader_parameter/darkness_on = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n42b0"]
 atlas = ExtResource("1_gc4i6")
@@ -19,7 +36,7 @@ shader_parameter/squash = 0.25
 shader_parameter/sway = 2.465
 shader_parameter/only_side = 0.0
 shader_parameter/color_back = Color(0.5, 0.55, 0.65, 0.5)
-shader_parameter/color_front = Color(0.95, 0.97, 1, 1)
+shader_parameter/color_front = Color(0.9490196, 0.7176471, 1, 1)
 shader_parameter/size_back = 0.6
 shader_parameter/size_front = 1.125
 
@@ -31,6 +48,7 @@ script = ExtResource("1_4dp6s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=90512811]
 texture_filter = 1
+material = SubResource("ShaderMaterial_6qt8c")
 position = Vector2(0, -16)
 texture = SubResource("AtlasTexture_n42b0")
 

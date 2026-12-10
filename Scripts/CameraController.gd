@@ -1,37 +1,41 @@
 extends Camera2D
 
 var target: Node2D
-var locked := false
+var locked_pos: Variant = null
+var lock_owner: Object = null
 
-@export var follow_speed := 5.0
+func _ready() -> void:
+	top_level = true
+	position_smoothing_enabled = true
+	drag_horizontal_enabled = false
+	drag_vertical_enabled = false
 
 func focus_on(object: Node2D) -> void:
-    if is_set_as_top_level():
-		#set back to player
-        set_as_top_level(false)
-        position = Vector2.ZERO
+	lock_owner = null
+	locked_pos = null
+	target = object
 
-    locked = false
-    target = object
+func lock_to_position(pos: Vector2, locker: Object = null) -> void:
+	lock_owner = locker
+	locked_pos = pos
 
-    drag_horizontal_enabled = false
-    drag_vertical_enabled = false
+func snap_to(object: Node2D) -> void:
+	focus_on(object)
+	global_position = object.global_position
+	reset_smoothing()
+	force_update_scroll()
+	
+func copy_view_from(src: Camera2D, follow: Node2D) -> void:
+	locked_pos = null
+	lock_owner = null
+	target = follow
+	zoom = src.zoom
+	global_position = src.get_screen_center_position() - offset 
+	reset_smoothing()
+	force_update_scroll()
 
-
-func lock_to_position(target_position: Vector2) -> void:
-    set_as_top_level(true)
-
-    locked = true
-    target = null
-
-    global_position = target_position
-    drag_horizontal_enabled = false
-    drag_vertical_enabled = false
-
-
-func _process(delta: float) -> void:
-    if locked:
-        return
-
-    if is_instance_valid(target):
-        global_position = global_position.lerp(target.global_position, 1.0 - exp(-follow_speed * delta))
+func _process(_delta: float) -> void:
+	if locked_pos != null:
+		global_position = locked_pos
+	elif is_instance_valid(target):
+		global_position = target.global_position
