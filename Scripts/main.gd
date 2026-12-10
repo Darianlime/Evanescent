@@ -10,7 +10,6 @@ func _ready() -> void:
 	sub_viewport.world_2d = get_viewport().world_2d
 	sub_camera.anchor_mode = main_camera.anchor_mode
 	sub_camera.zoom = main_camera.zoom
-	sub_camera.global_position = target_marker.global_position
 
 	var vp_tex: ViewportTexture = sub_viewport.get_texture()
 	sub_container.material.set_shader_parameter("camera_pixels", vp_tex)
