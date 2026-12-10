@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://chvy6xkdydfb4"]
+
+[ext_resource type="Script" uid="uid://bwa76s60ptrl" path="res://Scripts/sign_hover.gd" id="1_dyxgm"]
+
+[node name="TextureRect" type="TextureRect" unique_id=135839007]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dyxgm")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1502043176]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.2, 0.2)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1975581780]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer" unique_id=399915106]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Grapple"
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=1328222793]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Grapple: Press [Mouse Symbol]"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

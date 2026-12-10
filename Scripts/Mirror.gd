@@ -12,6 +12,8 @@ static var objects: Array[Mirror] = []
 @onready var mirror_collision: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var respawn: Node2D = $RespawnPoint
 @onready var lock_zone: Area2D = $LockZone
+@onready var mirror_middle_tex : TextureRect = $Middle
+@export var bottom_padding := 8.0
 #@onready var player_sprite: Sprite2D = player.get_node("Sprite2D")
 
 const MAX_CLIP = 1000000.0
@@ -45,6 +47,10 @@ var fade_to_darkness := 0.0:
 func is_in_range(p: Node2D) -> bool:
 	return lock_zone.overlaps_body(p)
 
+func get_clip_bottom_y() -> float:
+	var bottom_left := mirror_middle_tex.get_global_transform() * Vector2(0.0, mirror_middle_tex.size.y)
+	return bottom_left.y + bottom_padding
+	
 func _ready() -> void:
 	objects.append(self)
 	var rect := mirror_collision.shape as RectangleShape2D
@@ -69,7 +75,8 @@ func _process(_delta: float) -> void:
 		if camera_locked_to_target:     
 			update_camera_lock(false)
 		return
-		
+	if player.is_dead:
+		return
 	update_camera_lock(true)      
 	update_spiral_center()    
 	var t := clampf(calc_progress(), 0.0, 1.0)
@@ -158,6 +165,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 			player.current_player_form.chain_gun.queue_free()              
 	player.swap_form()
 	player.checkpoint_mirror = self
+	get_tree().current_scene.sub_camera.global_position = global_position
 		# if is_player_coming_left:
 		# 	RenderingServer.global_shader_parameter_set("is_spiral_switching_colors", false)
 		# 	spiral_progress = 0.0

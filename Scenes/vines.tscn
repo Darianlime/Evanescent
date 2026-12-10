@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://cpt4326116xjs"]
 
+[ext_resource type="Shader" uid="uid://d3nfqrs5ews0" path="res://Shaders/vine.gdshader" id="1_pvfit"]
 [ext_resource type="Texture2D" uid="uid://dtr73r1ofh4bj" path="res://Sprites/vine_sprite.png" id="1_qhlth"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5u3jp"]
+shader = ExtResource("1_pvfit")
+shader_parameter/speed = 1.9
+
+[sub_resource type="Gradient" id="Gradient_pvfit"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1)
 
 [node name="Line2D" type="Line2D" unique_id=1198401027]
 texture_filter = 1
 texture_repeat = 2
-points = PackedVector2Array(0, 0, 0, 0)
+material = SubResource("ShaderMaterial_5u3jp")
 width = 16.0
+gradient = SubResource("Gradient_pvfit")
 texture = ExtResource("1_qhlth")
 texture_mode = 1
 joint_mode = 2

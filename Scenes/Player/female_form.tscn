@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bhuhm2b7osqpg" path="res://Scripts/FemaleController.gd" id="1_ntkqa"]
 [ext_resource type="Texture2D" uid="uid://doitavg20g87p" path="res://Sprites/MFplayer_sheet.png" id="3_cmgny"]
 [ext_resource type="Texture2D" uid="uid://byh7143phipw3" path="res://Sprites/umbrella.png" id="4_7cusq"]
+[ext_resource type="Texture2D" uid="uid://dsgsxo1egqkxs" path="res://Sprites/umbrella_closed.png" id="4_oq4pc"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://ysl7qtj0x6oy" path="res://Animation/new_animation_node_state_machine.tres" id="5_cmgny"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oq4pc"]
@@ -18,7 +19,7 @@ atlas = ExtResource("3_cmgny")
 region = Rect2(0, 0, 16, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n42b0"]
-size = Vector2(29, 13)
+size = Vector2(72, 32.9)
 
 [sub_resource type="Animation" id="Animation_7cusq"]
 length = 0.001
@@ -177,6 +178,8 @@ _data = {
 [node name="FemaleForm" type="Node2D" unique_id=13458798]
 material = SubResource("ShaderMaterial_oq4pc")
 script = ExtResource("1_ntkqa")
+umbrella_open_texture = ExtResource("4_7cusq")
+umbrella_closed_texture = ExtResource("4_oq4pc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943293117]
 z_index = 1
@@ -188,17 +191,16 @@ texture = SubResource("AtlasTexture_n42b0")
 z_index = 1
 texture_filter = 1
 use_parent_material = true
-position = Vector2(1.4305115e-06, 3.800005)
-scale = Vector2(2.4, 2.4)
+position = Vector2(0, 3)
 texture = ExtResource("4_7cusq")
-offset = Vector2(0, -7.62)
+offset = Vector2(0, -16)
 
 [node name="UmbrellaArea2D" type="Area2D" parent="UmbrellaSprite" unique_id=447440440]
 position = Vector2(-8.728856e-07, -1.5833354)
 scale = Vector2(0.41666666, 0.41666666)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UmbrellaSprite/UmbrellaArea2D" unique_id=59942745]
-position = Vector2(2.5, -16.5)
+position = Vector2(-6.045793e-06, -55.849995)
 shape = SubResource("RectangleShape2D_n42b0")
 
 [node name="DashTimer" type="Timer" parent="." unique_id=313311589]

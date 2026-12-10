@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ccucryxyfr5lo"]
+
+[ext_resource type="Shader" uid="uid://cm5waameyvvd7" path="res://Shaders/Canvas.gdshader" id="1_op3ex"]
+[ext_resource type="Texture2D" uid="uid://daaslxhj454lc" path="res://Sprites/sign_2.png" id="3_bp4fh"]
+[ext_resource type="Script" uid="uid://bwa76s60ptrl" path="res://Scripts/sign_hover.gd" id="4_tcjcs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cwwqo"]
+shader = ExtResource("1_op3ex")
+shader_parameter/intensity = 1.0
+shader_parameter/keep_color = 0.6
+shader_parameter/pink_color = Color(1, 0.7, 0.94, 1)
+shader_parameter/pink_color_hazards_and_back = Color(0.901, 0.478, 0.62, 1)
+shader_parameter/pink_color_foreground = Color(1, 0.7, 0.94, 1)
+shader_parameter/blue_color = Color(0, 0.57, 1, 1)
+shader_parameter/blue_color_foreground = Color(0.38, 0.68, 1, 1)
+shader_parameter/blue_color_background = Color(0, 0.08, 0.17, 1)
+shader_parameter/blue_color_trees = Color(0.51, 0.74, 1, 1)
+shader_parameter/blue_color_sky = Color(0, 0.22, 0.41, 1)
+shader_parameter/screen_uv_offset = Vector2(0.5, 0.5)
+shader_parameter/start_with_pink = false
+shader_parameter/darkness_on = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwwqo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="TextureRect" type="TextureRect" unique_id=886527898]
+texture_filter = 1
+material = SubResource("ShaderMaterial_cwwqo")
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+mouse_filter = 0
+texture = ExtResource("3_bp4fh")
+script = ExtResource("4_tcjcs")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=460231077]
+layout_mode = 0
+offset_top = -19.999998
+offset_right = 442.0
+offset_bottom = 68.0
+scale = Vector2(0.2, 0.2)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cwwqo")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=155952016]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer" unique_id=1132560184]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Grapple: [img]res://Sprites/sign_1.png[/img]"
+fit_content = true
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

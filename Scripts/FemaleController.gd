@@ -3,6 +3,8 @@ class_name FemaleController extends Character
 @onready var umbrella_sprite : Sprite2D = $UmbrellaSprite
 @onready var umbrella_collision : CollisionShape2D = $UmbrellaSprite/UmbrellaArea2D/CollisionShape2D
 @onready var timer: Timer = $DashTimer
+@export var umbrella_open_texture : Texture2D
+@export var umbrella_closed_texture : Texture2D  
 @export var pogo_distance := 300.0
 @export var glide_fall_speed := 50.0   # px/s, the slowest you'll sink while gliding
 @export var glide_brake := 1000.0      # px/s², how fast you slow down
@@ -37,6 +39,7 @@ func dashing(direction : Vector2, _player : PlayerController, _input: PlayerInpu
 	if (_input.dash_pressed or _input.shoot_pressed) and not is_dashing and not is_dashing_up and cooldown_left <= 0.0:
 		is_dashing_on_cooldown = false
 		dash_direction = direction
+		set_alt_sprite(true)
 		if direction == Vector2.UP:
 			_player.velocity.y = -dash_distance_up
 			cooldown_left = dash_up_cooldown
@@ -69,6 +72,7 @@ func umbrella_up(_player: PlayerController, _input: PlayerInput, _delta: float):
 	if is_dashing_up and cooldown_left <= 0.0:
 		is_dashing_up = false
 	if not _player.is_on_floor() and not is_dashing_up:
+		set_alt_sprite(false)
 		cooldown_left = 0.0
 		is_dashing = false	
 
@@ -112,8 +116,12 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 	else:
 		umbrella_up(_player, _input, _delta)
 		is_gliding = true
+	
+	if cooldown_left <= 0.0:
+		is_dashing_on_cooldown = false
 
 	if _player.is_on_floor() and not is_dashing_on_cooldown and not is_dashing:
+		set_alt_sprite(false)
 		is_dashing_up = false
 		cooldown_left = 0.0
 
@@ -126,6 +134,9 @@ func physics_update(_player: PlayerController, _input: PlayerInput, _delta: floa
 
 func get_form_name() -> String:
 	return "Female"
+
+func set_alt_sprite(enabled: bool) -> void:
+	umbrella_sprite.texture = umbrella_closed_texture if enabled else umbrella_open_texture
 
 func _on_umbrella_area_2d_body_entered(body: Node2D) -> void:
 	# if body.is_in_group("seed_pod"):

@@ -6,8 +6,9 @@ extends CanvasLayer
 
 var vines : Array[Line2D] = []
 
-func _ready() -> void:
-	pass
+func _on_player_s_death() -> void:
+	clear_vines()
+	grow_vines()
 
 func grow_vines() -> void:
 	var screen_size := get_viewport().get_visible_rect().size
@@ -28,19 +29,19 @@ func grow_vines() -> void:
 				vine.z_index = -1
 				vine.modulate = Color(0.35, 0.45, 0.40) 
 				layer_scale = sprite_scale * 0.85
-				duration = 1.65
+				duration = 0.5
 				delay = 0.0
 			1: 
 				vine.z_index = 0
 				vine.modulate = Color(0.55, 0.65, 0.55)
 				layer_scale = float(sprite_scale)
-				duration = 1.45
+				duration = 1.0
 				delay = 0.08
 			2: 
 				vine.z_index = 1
 				vine.modulate = Color(1.0, 1.0, 1.0)    
 				layer_scale = sprite_scale * 1.15
-				duration = 1.25
+				duration = 1.5
 				delay = 0.16
 
 		vine.scale = Vector2(layer_scale, layer_scale)
@@ -81,3 +82,9 @@ func update_wave_vine(vine: Line2D, start_pos: Vector2, end_pos: Vector2, progre
 		var dist: float = s * step_size
 		var wave_offset: float = sin((dist * frequency) + phase) * amplitude
 		vine.add_point(start_pos + (dir * dist) + (perp * wave_offset))
+
+func clear_vines():
+	for vine in vines:
+		if is_instance_valid(vine):
+			vine.queue_free()
+	vines.clear()
