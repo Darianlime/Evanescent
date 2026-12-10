@@ -5181,7 +5181,7 @@ offset_top = 640.0
 offset_right = 7856.0
 offset_bottom = 672.0
 text = "This it it. The true end to the secrets.
-Thank you for playing (and breaking) our game!
+Thank you for playing our game!
 -Evanescent Team"
 
 [node name="PanelContainer" parent="Node2D/TextureRect4" index="0" unique_id=460231077]
@@ -5190,7 +5190,7 @@ offset_bottom = 279.0
 
 [node name="RichTextLabel" parent="Node2D/TextureRect4/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(258288381, 155952016) index="0" unique_id=1132560184]
 text = "This it it. The true end to the secrets.
-Thank you for playing and breaking our game!
+Thank you for playing our game!
 -Evanescent Team"
 
 [node name="Area2D16" parent="Node2D" unique_id=1524947073 instance=ExtResource("13_mwmob")]
